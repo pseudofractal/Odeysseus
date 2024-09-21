@@ -1,0 +1,84 @@
+\doxysection{solvers.\+h}
+\hypertarget{solvers_8h_source}{}\label{solvers_8h_source}\index{include/odeysseus/solvers.h@{include/odeysseus/solvers.h}}
+\mbox{\hyperlink{solvers_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ (c)\ 2024\ pseudofractal}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#ifndef\ INCLUDE\_ODEYSSEUS\_SOLVERS\_H\_}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#define\ INCLUDE\_ODEYSSEUS\_SOLVERS\_H\_}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{hamiltonian_8h}{odeysseus/hamiltonian.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{problem_8h}{odeysseus/problem.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{solution_8h}{odeysseus/solution.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ No\ name\ mangling}}
+\DoxyCodeLine{00018\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00036\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_a35d97da7803b21c37b7e5d6814442677}{ode\_solve\_forward\_euler}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,\ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00058\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_a9ba3d65a0370b88efd1564e99b19adc7}{ode\_solve\_backward\_euler}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,\ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00077\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_a310e137f23bb8ee389d56e85665bf90c}{ode\_solve\_rk4}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,\ \textcolor{keywordtype}{double}\ step\_size,}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00102\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_ae2947e9980c9592875bf045f9fb52f51}{ode\_solve\_dopri5}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,\ \textcolor{keywordtype}{double}\ t\_final,}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ h\_initial,\ \textcolor{keywordtype}{double}\ tol\_abs,}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ tol\_rel);}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{hamiltonian_8h}{odeysseus/hamiltonian.h}}"{}}}
+\DoxyCodeLine{00124\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{problem_8h}{odeysseus/problem.h}}"{}}}
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{solution_8h}{odeysseus/solution.h}}"{}}}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00136\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_a35d97da7803b21c37b7e5d6814442677}{ode\_solve\_forward\_euler}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00137\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,\ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00148\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_a9e112d0a874b21153196bfb8086994f1}{ode\_solve\_midpoint}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00149\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,\ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00159\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_aef1fd0f084baf35b44a8a036c86187ce}{ode\_solve\_heun}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,\ \textcolor{keywordtype}{double}\ step\_size,}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00170\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_a2a3d500039bda359e7c960026c03dda5}{ode\_solve\_ralston}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,\ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00182\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_a310e137f23bb8ee389d56e85665bf90c}{ode\_solve\_rk4}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,\ \textcolor{keywordtype}{double}\ step\_size,}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00194\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_acdb6247b03e86e266a9aecededc5bde1}{ode\_solve\_adams\_bashforth4}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00195\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,\ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00206\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_aa2062b76b2f111fc51f12b4e35e1690c}{ode\_solve\_adams\_moulton4}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,\ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00218\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_a8e8c42ceb1b0390becdbae4e4e3db0c4}{ode\_solve\_adams\_pc4}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,\ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00230\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_a9ba3d65a0370b88efd1564e99b19adc7}{ode\_solve\_backward\_euler}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00231\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,\ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00232\ }
+\DoxyCodeLine{00242\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_a0dac412a6dcb14c621b3ab63e5108cd4}{ode\_solve\_implicit\_trapezoidal}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00243\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,}
+\DoxyCodeLine{00244\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00257\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_ae2947e9980c9592875bf045f9fb52f51}{ode\_solve\_dopri5}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem,\ \textcolor{keywordtype}{double}\ t\_final,}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ h\_initial,\ \textcolor{keywordtype}{double}\ tol\_abs,}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ tol\_rel);}
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00269\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *}
+\DoxyCodeLine{00270\ \mbox{\hyperlink{solvers_8h_a571e0f19c21859f4133ddd3b2563e536}{ode\_solve\_symplectic\_euler}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\_hamiltonian\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,\ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00281\ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *\mbox{\hyperlink{solvers_8h_ac24e68cd653b2a96d8b5f608cb1764ce}{ode\_solve\_leapfrog}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\_hamiltonian\_problem\_t}}\ *problem,}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ step\_size,\ \textcolor{keywordtype}{double}\ t\_final);}
+\DoxyCodeLine{00283\ }
+\DoxyCodeLine{00284\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00285\ \}}
+\DoxyCodeLine{00286\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ INCLUDE\_ODEYSSEUS\_SOLVERS\_H\_}}
+
+\end{DoxyCode}

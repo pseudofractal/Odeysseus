@@ -1,5 +1,4 @@
 // Copyright (c) 2024 pseudofractal
-
 #ifndef INCLUDE_ODEYSSEUS_PROBLEM_H_
 #define INCLUDE_ODEYSSEUS_PROBLEM_H_
 
@@ -10,6 +9,11 @@
  * @author pseudofractal
  * @date 2024-04-20
  */
+
+#ifdef __cplusplus
+// No name mangling
+extern "C" {
+#endif
 
 /**
  * @brief Function pointer type for the ODE system's derivative function.
@@ -121,5 +125,9 @@ ode_problem_t *ode_problem_create(ode_function_t func, double t_initial,
  * function does nothing.
  */
 void ode_problem_destroy(ode_problem_t *problem);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // INCLUDE_ODEYSSEUS_PROBLEM_H_

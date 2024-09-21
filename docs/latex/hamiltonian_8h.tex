@@ -1,0 +1,125 @@
+\doxysection{include/odeysseus/hamiltonian.h File Reference}
+\hypertarget{hamiltonian_8h}{}\label{hamiltonian_8h}\index{include/odeysseus/hamiltonian.h@{include/odeysseus/hamiltonian.h}}
+
+
+Defines structures and functions for Hamiltonian systems.  
+
+
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{hamiltonian_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Represents a Hamiltonian Initial Value Problem for a symplectic solver. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\+\_\+hamiltonian\+\_\+func\+\_\+t}}) (double t, int dim, const double q\mbox{[}$\,$\mbox{]}, const double p\mbox{[}$\,$\mbox{]}, double deriv\mbox{[}$\,$\mbox{]}, void \texorpdfstring{$\ast$}{*}params)
+\begin{DoxyCompactList}\small\item\em Function pointer type for a Hamiltonian system\textquotesingle{}s derivative function. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{hamiltonian_8h_a234936764ee5d5a0a1ac1eb63d662064}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+create}} (\mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\+\_\+hamiltonian\+\_\+func\+\_\+t}} p\+\_\+dot\+\_\+func, \mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\+\_\+hamiltonian\+\_\+func\+\_\+t}} q\+\_\+dot\+\_\+func, double t\+\_\+initial, const double q\+\_\+initial\mbox{[}$\,$\mbox{]}, const double p\+\_\+initial\mbox{[}$\,$\mbox{]}, int dim, void \texorpdfstring{$\ast$}{*}params)
+\begin{DoxyCompactList}\small\item\em Creates and allocates a new Hamiltonian ODE problem. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{hamiltonian_8h_a7353e280f9eb86c81d7483ec511b19a4}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+destroy}} (\mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem)
+\begin{DoxyCompactList}\small\item\em Frees the memory associated with a Hamiltonian ODE problem. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines structures and functions for Hamiltonian systems. 
+
+\begin{DoxyAuthor}{Author}
+pseudofractal 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2024-\/09-\/07
+\end{DoxyDate}
+This header provides the necessary data structures for defining Hamiltonian dynamics, which are common in classical mechanics. These systems are described by generalized coordinates (q) and momenta (p). The solvers for these systems, like Symplectic Euler, often require separate functions for the derivatives of q and p. 
+
+\label{doc-typedef-members}
+\Hypertarget{hamiltonian_8h_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}\index{hamiltonian.h@{hamiltonian.h}!ode\_hamiltonian\_func\_t@{ode\_hamiltonian\_func\_t}}
+\index{ode\_hamiltonian\_func\_t@{ode\_hamiltonian\_func\_t}!hamiltonian.h@{hamiltonian.h}}
+\doxysubsubsection{\texorpdfstring{ode\_hamiltonian\_func\_t}{ode\_hamiltonian\_func\_t}}
+{\footnotesize\ttfamily \label{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f} 
+typedef void(\texorpdfstring{$\ast$}{*} ode\+\_\+hamiltonian\+\_\+func\+\_\+t) (double t, int dim, const double q\mbox{[}$\,$\mbox{]}, const double p\mbox{[}$\,$\mbox{]}, double deriv\mbox{[}$\,$\mbox{]}, void \texorpdfstring{$\ast$}{*}params)}
+
+
+
+Function pointer type for a Hamiltonian system\textquotesingle{}s derivative function. 
+
+This signature is used for both the coordinate and momentum derivatives.
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & The current time. \\
+\hline
+{\em dim} & The dimension of the coordinate/momentum space (number of q\textquotesingle{}s or p\textquotesingle{}s). \\
+\hline
+{\em q} & An array of size {\ttfamily dim} representing the current coordinates. \\
+\hline
+{\em p} & An array of size {\ttfamily dim} representing the current momenta. \\
+\hline
+{\em deriv} & An array of size {\ttfamily dim} where the computed derivatives (dq/dt or dp/dt) should be stored. \\
+\hline
+{\em params} & A user-\/provided pointer to any additional parameters. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{hamiltonian_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{hamiltonian_8h_a234936764ee5d5a0a1ac1eb63d662064}\index{hamiltonian.h@{hamiltonian.h}!ode\_hamiltonian\_problem\_create@{ode\_hamiltonian\_problem\_create}}
+\index{ode\_hamiltonian\_problem\_create@{ode\_hamiltonian\_problem\_create}!hamiltonian.h@{hamiltonian.h}}
+\doxysubsubsection{\texorpdfstring{ode\_hamiltonian\_problem\_create()}{ode\_hamiltonian\_problem\_create()}}
+{\footnotesize\ttfamily \label{hamiltonian_8h_a234936764ee5d5a0a1ac1eb63d662064} 
+\mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+hamiltonian\+\_\+problem\+\_\+create (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\+\_\+hamiltonian\+\_\+func\+\_\+t}}}]{p\+\_\+dot\+\_\+func}{, }\item[{\mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\+\_\+hamiltonian\+\_\+func\+\_\+t}}}]{q\+\_\+dot\+\_\+func}{, }\item[{double}]{t\+\_\+initial}{, }\item[{const double}]{q\+\_\+initial}{\mbox{[}$\,$\mbox{]}, }\item[{const double}]{p\+\_\+initial}{\mbox{[}$\,$\mbox{]}, }\item[{int}]{dim}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{params}{}\end{DoxyParamCaption})}
+
+
+
+Creates and allocates a new Hamiltonian ODE problem. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+dot\+\_\+func} & The function for {\ttfamily dp/dt}. Must not be NULL. \\
+\hline
+{\em q\+\_\+dot\+\_\+func} & The function for {\ttfamily dq/dt}. Must not be NULL. \\
+\hline
+{\em t\+\_\+initial} & The starting time. \\
+\hline
+{\em q\+\_\+initial} & Array of initial coordinates. Must not be NULL. \\
+\hline
+{\em p\+\_\+initial} & Array of initial momenta. Must not be NULL. \\
+\hline
+{\em dim} & The dimension of the coordinate/momentum space. Must be \texorpdfstring{$>$}{>} 0. \\
+\hline
+{\em params} & A pointer to user-\/defined parameters, can be NULL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the created problem, or NULL on failure.
+\end{DoxyReturn}
+Creates and allocates a new Hamiltonian ODE problem. \Hypertarget{hamiltonian_8h_a7353e280f9eb86c81d7483ec511b19a4}\index{hamiltonian.h@{hamiltonian.h}!ode\_hamiltonian\_problem\_destroy@{ode\_hamiltonian\_problem\_destroy}}
+\index{ode\_hamiltonian\_problem\_destroy@{ode\_hamiltonian\_problem\_destroy}!hamiltonian.h@{hamiltonian.h}}
+\doxysubsubsection{\texorpdfstring{ode\_hamiltonian\_problem\_destroy()}{ode\_hamiltonian\_problem\_destroy()}}
+{\footnotesize\ttfamily \label{hamiltonian_8h_a7353e280f9eb86c81d7483ec511b19a4} 
+void ode\+\_\+hamiltonian\+\_\+problem\+\_\+destroy (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{}\end{DoxyParamCaption})}
+
+
+
+Frees the memory associated with a Hamiltonian ODE problem. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & A pointer to the problem to be destroyed.\\
+\hline
+\end{DoxyParams}
+Frees the memory associated with a Hamiltonian ODE problem. 

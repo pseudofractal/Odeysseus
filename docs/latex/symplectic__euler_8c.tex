@@ -1,0 +1,63 @@
+\doxysection{src/solvers/symplectic\+\_\+euler.c File Reference}
+\hypertarget{symplectic__euler_8c}{}\label{symplectic__euler_8c}\index{src/solvers/symplectic\_euler.c@{src/solvers/symplectic\_euler.c}}
+
+
+Implementation of the Symplectic Euler integration method.  
+
+
+{\ttfamily \#include $<$odeysseus/solvers.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+Include dependency graph for symplectic\+\_\+euler.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{symplectic__euler_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{symplectic__euler_8c_a571e0f19c21859f4133ddd3b2563e536}{ode\+\_\+solve\+\_\+symplectic\+\_\+euler}} (const \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em See header \doxylink{symplectic__euler_8c_a571e0f19c21859f4133ddd3b2563e536}{ode\+\_\+solve\+\_\+symplectic\+\_\+euler}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the Symplectic Euler integration method. 
+
+This file implements the {\ttfamily ode\+\_\+solve\+\_\+symplectic\+\_\+euler} function. This solver is specifically designed for Hamiltonian systems.\hypertarget{symplectic__euler_8c_characteristics}{}\doxysubsection{\texorpdfstring{Characteristics}{Characteristics}}\label{symplectic__euler_8c_characteristics}
+
+\begin{DoxyItemize}
+\item {\bfseries{Symplectic\+:}} It preserves the symplectic structure of the phase space for Hamiltonian systems, leading to excellent long-\/term energy stability.
+\item {\bfseries{First-\/\+Order Accuracy\+:}} Like other Euler methods, it is first-\/order accurate.
+\item {\bfseries{Explicit\+:}} Despite its name containing "{}\+Euler"{}, it is an explicit method that does not require solving equations.
+\end{DoxyItemize}\hypertarget{symplectic__euler_8c_update_rule}{}\doxysubsection{\texorpdfstring{The Update Rule (Predictor-\/\+Corrector Form)}{The Update Rule (Predictor-\/\+Corrector Form)}}\label{symplectic__euler_8c_update_rule}
+For a state {\ttfamily (q, p)} and step size {\ttfamily h}, the update proceeds in two steps\+:
+\begin{DoxyEnumerate}
+\item Update momentum\+: {\ttfamily p\+\_\+\{i+1\} = p\+\_\+i + h \texorpdfstring{$\ast$}{*} (dp/dt)(t\+\_\+i, q\+\_\+i, p\+\_\+i)}
+\item Update position\+: {\ttfamily q\+\_\+\{i+1\} = q\+\_\+i + h \texorpdfstring{$\ast$}{*} (dq/dt)(t\+\_\+i, q\+\_\+i, p\+\_\+\{i+1\})} The key is that the position update uses the {\itshape newly computed} momentum.
+\end{DoxyEnumerate}\hypertarget{symplectic__euler_8c_solution_format}{}\doxysubsection{\texorpdfstring{Solution State Vector}{Solution State Vector}}\label{symplectic__euler_8c_solution_format}
+The solver combines the {\ttfamily q} and {\ttfamily p} vectors into a single state vector {\ttfamily y} in the final {\ttfamily \doxylink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} struct. The dimension of this final vector is {\ttfamily 2 \texorpdfstring{$\ast$}{*} dim}. The layout is\+: {\ttfamily y = \mbox{[}q\+\_\+0, ..., q\+\_\+\{dim-\/1\}, p\+\_\+0, ..., p\+\_\+\{dim-\/1\}\mbox{]}}.
+
+\begin{DoxySeeAlso}{See also}
+\href{https://en.wikipedia.org/wiki/Symplectic_Euler_method}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Symplectic\+\_\+\+Euler\+\_\+method}} 
+
+\href{https://en.wikipedia.org/wiki/Hamiltonian_mechanics}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Hamiltonian\+\_\+mechanics}} 
+\end{DoxySeeAlso}
+
+
+\label{doc-func-members}
+\Hypertarget{symplectic__euler_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{symplectic__euler_8c_a571e0f19c21859f4133ddd3b2563e536}\index{symplectic\_euler.c@{symplectic\_euler.c}!ode\_solve\_symplectic\_euler@{ode\_solve\_symplectic\_euler}}
+\index{ode\_solve\_symplectic\_euler@{ode\_solve\_symplectic\_euler}!symplectic\_euler.c@{symplectic\_euler.c}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_symplectic\_euler()}{ode\_solve\_symplectic\_euler()}}
+{\footnotesize\ttfamily \label{symplectic__euler_8c_a571e0f19c21859f4133ddd3b2563e536} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+symplectic\+\_\+euler (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+See header \doxylink{symplectic__euler_8c_a571e0f19c21859f4133ddd3b2563e536}{ode\+\_\+solve\+\_\+symplectic\+\_\+euler}. 
+
+Solves a Hamiltonian system using the Symplectic Euler method. 

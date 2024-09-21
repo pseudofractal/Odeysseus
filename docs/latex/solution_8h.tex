@@ -1,0 +1,60 @@
+\doxysection{include/odeysseus/solution.h File Reference}
+\hypertarget{solution_8h}{}\label{solution_8h}\index{include/odeysseus/solution.h@{include/odeysseus/solution.h}}
+
+
+Defines the structure and functions for handling solver results.  
+
+
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{solution_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Stores the results produced by an ODE solver. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{solution_8h_a97495d608a9d33b8c664bb5a26ea339d}{ode\+\_\+solution\+\_\+destroy}} (\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*}solution)
+\begin{DoxyCompactList}\small\item\em Frees the memory associated with a solution. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the structure and functions for handling solver results. 
+
+\begin{DoxyAuthor}{Author}
+pseudofractal 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2024-\/04-\/20 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{solution_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{solution_8h_a97495d608a9d33b8c664bb5a26ea339d}\index{solution.h@{solution.h}!ode\_solution\_destroy@{ode\_solution\_destroy}}
+\index{ode\_solution\_destroy@{ode\_solution\_destroy}!solution.h@{solution.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solution\_destroy()}{ode\_solution\_destroy()}}
+{\footnotesize\ttfamily \label{solution_8h_a97495d608a9d33b8c664bb5a26ea339d} 
+void ode\+\_\+solution\+\_\+destroy (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{solution}{}\end{DoxyParamCaption})}
+
+
+
+Frees the memory associated with a solution. 
+
+Deallocates the {\ttfamily \doxylink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} struct and all its internal arrays.
+
+
+\begin{DoxyParams}{Parameters}
+{\em solution} & A pointer to the {\ttfamily \doxylink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} to be destroyed. If NULL, the function does nothing.\\
+\hline
+\end{DoxyParams}
+Frees the memory associated with a solution. \begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{sho_rk4_8c-example}{sho\+\_\+rk4.\+c}}.\end{Desc}

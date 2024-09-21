@@ -1,0 +1,56 @@
+\doxysection{src/solvers/rk4.c File Reference}
+\hypertarget{rk4_8c}{}\label{rk4_8c}\index{src/solvers/rk4.c@{src/solvers/rk4.c}}
+
+
+Implementation of the classic 4th-\/order Runge-\/\+Kutta integration method.  
+
+
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$odeysseus/solvers.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for rk4.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{rk4_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{rk4_8c_a310e137f23bb8ee389d56e85665bf90c}{ode\+\_\+solve\+\_\+rk4}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em See header \doxylink{rk4_8c_a310e137f23bb8ee389d56e85665bf90c}{ode\+\_\+solve\+\_\+rk4}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the classic 4th-\/order Runge-\/\+Kutta integration method. 
+
+This file contains the implementation for {\ttfamily ode\+\_\+solve\+\_\+rk4}, a widely-\/used, fixed-\/step-\/size solver for ordinary differential equations.\hypertarget{symplectic__euler_8c_characteristics}{}\doxysubsection{\texorpdfstring{Characteristics}{Characteristics}}\label{symplectic__euler_8c_characteristics}
+
+\begin{DoxyItemize}
+\item {\bfseries{Explicit\+:}} The next state is calculated based only on the current state and derivatives at intermediate points within the step.
+\item {\bfseries{Fourth-\/\+Order Accurate\+:}} The global error is O(h\texorpdfstring{$^\wedge$}{\string^}4), providing a good balance of accuracy and computational cost for many problems.
+\item {\bfseries{Four Stages\+:}} It requires four evaluations of the ODE function {\ttfamily f} per step.
+\end{DoxyItemize}\hypertarget{rk4_8c_implementation_details}{}\doxysubsection{\texorpdfstring{Implementation Details}{Implementation Details}}\label{rk4_8c_implementation_details}
+The implementation uses the standard "{}classic"{} RK4 coefficients (1/6, 2/6, 2/6, 1/6). It pre-\/allocates memory for the entire solution trajectory and uses temporary buffers to store the results of the four intermediate stage calculations (k1, k2, k3, k4).
+
+\begin{DoxySeeAlso}{See also}
+\href{https://en.wikipedia.org/wiki/Runge\%E2\%80\%93Kutta_methods}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Runge\%\+E2\%80\%93\+Kutta\+\_\+methods}} 
+\end{DoxySeeAlso}
+
+
+\label{doc-func-members}
+\Hypertarget{rk4_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{rk4_8c_a310e137f23bb8ee389d56e85665bf90c}\index{rk4.c@{rk4.c}!ode\_solve\_rk4@{ode\_solve\_rk4}}
+\index{ode\_solve\_rk4@{ode\_solve\_rk4}!rk4.c@{rk4.c}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_rk4()}{ode\_solve\_rk4()}}
+{\footnotesize\ttfamily \label{rk4_8c_a310e137f23bb8ee389d56e85665bf90c} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+rk4 (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+See header \doxylink{rk4_8c_a310e137f23bb8ee389d56e85665bf90c}{ode\+\_\+solve\+\_\+rk4}. 
+
+Solves an IVP using the classic 4th-\/order Runge-\/\+Kutta method. 

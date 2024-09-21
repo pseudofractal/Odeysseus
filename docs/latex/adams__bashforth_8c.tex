@@ -1,0 +1,67 @@
+\doxysection{src/solvers/adams\+\_\+bashforth.c File Reference}
+\hypertarget{adams__bashforth_8c}{}\label{adams__bashforth_8c}\index{src/solvers/adams\_bashforth.c@{src/solvers/adams\_bashforth.c}}
+
+
+Implementation of the 4-\/step Adams-\/\+Bashforth method.  
+
+
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$odeysseus/solvers.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for adams\+\_\+bashforth.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{adams__bashforth_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{adams__bashforth_8c_acdb6247b03e86e266a9aecededc5bde1}{ode\+\_\+solve\+\_\+adams\+\_\+bashforth4}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using the 4-\/step Adams-\/\+Bashforth method. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the 4-\/step Adams-\/\+Bashforth method. 
+
+This file contains the implementation for {\ttfamily ode\+\_\+solve\+\_\+adams\+\_\+bashforth4}, a fourth-\/order, explicit multi-\/step solver.\hypertarget{symplectic__euler_8c_characteristics}{}\doxysubsection{\texorpdfstring{Characteristics}{Characteristics}}\label{symplectic__euler_8c_characteristics}
+
+\begin{DoxyItemize}
+\item {\bfseries{Explicit Multi-\/step\+:}} It uses information from several previous steps (in this case, 4) to compute the next step.
+\item {\bfseries{Fourth-\/\+Order Accurate\+:}} The global error is O(h\texorpdfstring{$^\wedge$}{\string^}4).
+\item {\bfseries{Efficient\+:}} Its main advantage is requiring only one function evaluation per step after the initial startup phase, making it much faster than RK4.
+\end{DoxyItemize}\hypertarget{rk4_8c_implementation_details}{}\doxysubsection{\texorpdfstring{Implementation Details}{Implementation Details}}\label{rk4_8c_implementation_details}
+A multi-\/step method cannot start itself. This implementation uses the RK4 method to generate the first three steps, providing the necessary history for the Adams-\/\+Bashforth formula to take over. The derivatives from the last four steps are stored in a circular buffer for efficiency.
+
+\begin{DoxySeeAlso}{See also}
+\href{https://en.wikipedia.org/wiki/Linear_multistep_method}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Linear\+\_\+multistep\+\_\+method}} 
+\end{DoxySeeAlso}
+
+
+\label{doc-func-members}
+\Hypertarget{adams__bashforth_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{adams__bashforth_8c_acdb6247b03e86e266a9aecededc5bde1}\index{adams\_bashforth.c@{adams\_bashforth.c}!ode\_solve\_adams\_bashforth4@{ode\_solve\_adams\_bashforth4}}
+\index{ode\_solve\_adams\_bashforth4@{ode\_solve\_adams\_bashforth4}!adams\_bashforth.c@{adams\_bashforth.c}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_adams\_bashforth4()}{ode\_solve\_adams\_bashforth4()}}
+{\footnotesize\ttfamily \label{adams__bashforth_8c_acdb6247b03e86e266a9aecededc5bde1} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+adams\+\_\+bashforth4 (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using the 4-\/step Adams-\/\+Bashforth method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}

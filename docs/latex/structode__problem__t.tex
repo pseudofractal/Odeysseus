@@ -1,0 +1,124 @@
+\doxysection{ode\+\_\+problem\+\_\+t Struct Reference}
+\hypertarget{structode__problem__t}{}\label{structode__problem__t}\index{ode\_problem\_t@{ode\_problem\_t}}
+
+
+Represents an Initial Value Problem (IVP) for an ODE solver.  
+
+
+
+
+{\ttfamily \#include $<$problem.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{problem_8h_acb83f46fa20bb8e1123bd341d9090428}{ode\+\_\+function\+\_\+t}} \mbox{\hyperlink{structode__problem__t_aed8c23de889801442eab1baf4b3c20ce}{func}}
+\begin{DoxyCompactList}\small\item\em The ODE function ( f(t, y) ). \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{structode__problem__t_ac98e5f5bbf00698894b532856c2ec8d4}{t\+\_\+initial}}
+\begin{DoxyCompactList}\small\item\em The initial time for the integration. \end{DoxyCompactList}\item 
+double \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structode__problem__t_a0066041a57541e67c38e308915e26d79}{y\+\_\+initial}}
+\begin{DoxyCompactList}\small\item\em Pointer to the initial state vector. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structode__problem__t_a702fbd0a056b66342d821693d2c363f4}{dim}}
+\begin{DoxyCompactList}\small\item\em The dimension (number of variables) in the system. \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structode__problem__t_aa572879efe779608eaea769398733e7b}{params}}
+\begin{DoxyCompactList}\small\item\em User-\/defined parameters passed to the ODE function. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents an Initial Value Problem (IVP) for an ODE solver. 
+
+This structure encapsulates all the necessary components of an IVP\+:
+\begin{DoxyItemize}
+\item The ODE derivative function ({\ttfamily func})
+\item The initial time ({\ttfamily t\+\_\+initial})
+\item The initial state vector ({\ttfamily y\+\_\+initial})
+\item The dimension of the system ({\ttfamily dim})
+\item Optional user-\/defined parameters ({\ttfamily params})
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+It is typically created using \doxylink{problem_8h_a68f07327c3ed09324523ca2d52782f41}{ode\+\_\+problem\+\_\+create} and destroyed using \doxylink{problem_8h_a7e5856588da52fe2388e5fe996e7ec04}{ode\+\_\+problem\+\_\+destroy}.
+\end{DoxyNote}
+\begin{DoxySeeAlso}{See also}
+\doxylink{problem_8h_a68f07327c3ed09324523ca2d52782f41}{ode\+\_\+problem\+\_\+create} 
+
+\doxylink{problem_8h_a7e5856588da52fe2388e5fe996e7ec04}{ode\+\_\+problem\+\_\+destroy}
+\end{DoxySeeAlso}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{//\ Example:\ dy/dt\ =\ -\/y}}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ decay(\textcolor{keywordtype}{double}\ t,\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structode__problem__t_a702fbd0a056b66342d821693d2c363f4}{dim}},\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ y[],\ \textcolor{keywordtype}{double}\ dydt[],\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{structode__problem__t_aa572879efe779608eaea769398733e7b}{params}})}
+\DoxyCodeLine{\{\ dydt[0]\ =\ -\/y[0];}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ \mbox{\hyperlink{sho__rk4_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}}()\ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{double}\ y0[]\ =\ \{1.0\};}
+\DoxyCodeLine{\ \ \ \ ode\_problem\_t\ *prob\ =\ \mbox{\hyperlink{problem_8h_a68f07327c3ed09324523ca2d52782f41}{ode\_problem\_create}}(decay,\ 0.0,\ y0,\ 1,\ NULL);}
+\DoxyCodeLine{\ \ \ \ \textcolor{comment}{//\ ...\ pass\ prob\ to\ solver\ ...}}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{problem_8h_a7e5856588da52fe2388e5fe996e7ec04}{ode\_problem\_destroy}}(prob);}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ \begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{sho_rk4_8c-example}{sho\+\_\+rk4.\+c}}.\end{Desc}
+
+
+\label{doc-variable-members}
+\Hypertarget{structode__problem__t_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structode__problem__t_a702fbd0a056b66342d821693d2c363f4}\index{ode\_problem\_t@{ode\_problem\_t}!dim@{dim}}
+\index{dim@{dim}!ode\_problem\_t@{ode\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{dim}{dim}}
+{\footnotesize\ttfamily \label{structode__problem__t_a702fbd0a056b66342d821693d2c363f4} 
+int ode\+\_\+problem\+\_\+t\+::dim}
+
+
+
+The dimension (number of variables) in the system. 
+
+\Hypertarget{structode__problem__t_aed8c23de889801442eab1baf4b3c20ce}\index{ode\_problem\_t@{ode\_problem\_t}!func@{func}}
+\index{func@{func}!ode\_problem\_t@{ode\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{func}{func}}
+{\footnotesize\ttfamily \label{structode__problem__t_aed8c23de889801442eab1baf4b3c20ce} 
+\mbox{\hyperlink{problem_8h_acb83f46fa20bb8e1123bd341d9090428}{ode\+\_\+function\+\_\+t}} ode\+\_\+problem\+\_\+t\+::func}
+
+
+
+The ODE function ( f(t, y) ). 
+
+This function computes the derivative of the state vector at a given time. Must match the \doxylink{problem_8h_acb83f46fa20bb8e1123bd341d9090428}{ode\+\_\+function\+\_\+t} signature. \Hypertarget{structode__problem__t_aa572879efe779608eaea769398733e7b}\index{ode\_problem\_t@{ode\_problem\_t}!params@{params}}
+\index{params@{params}!ode\_problem\_t@{ode\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{params}{params}}
+{\footnotesize\ttfamily \label{structode__problem__t_aa572879efe779608eaea769398733e7b} 
+void\texorpdfstring{$\ast$}{*} ode\+\_\+problem\+\_\+t\+::params}
+
+
+
+User-\/defined parameters passed to the ODE function. 
+
+Can be NULL if no extra parameters are needed. \Hypertarget{structode__problem__t_ac98e5f5bbf00698894b532856c2ec8d4}\index{ode\_problem\_t@{ode\_problem\_t}!t\_initial@{t\_initial}}
+\index{t\_initial@{t\_initial}!ode\_problem\_t@{ode\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{t\_initial}{t\_initial}}
+{\footnotesize\ttfamily \label{structode__problem__t_ac98e5f5bbf00698894b532856c2ec8d4} 
+double ode\+\_\+problem\+\_\+t\+::t\+\_\+initial}
+
+
+
+The initial time for the integration. 
+
+\Hypertarget{structode__problem__t_a0066041a57541e67c38e308915e26d79}\index{ode\_problem\_t@{ode\_problem\_t}!y\_initial@{y\_initial}}
+\index{y\_initial@{y\_initial}!ode\_problem\_t@{ode\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{y\_initial}{y\_initial}}
+{\footnotesize\ttfamily \label{structode__problem__t_a0066041a57541e67c38e308915e26d79} 
+double\texorpdfstring{$\ast$}{*} ode\+\_\+problem\+\_\+t\+::y\+\_\+initial}
+
+
+
+Pointer to the initial state vector. 
+
+This is a copy of the array passed to \doxylink{problem_8h_a68f07327c3ed09324523ca2d52782f41}{ode\+\_\+problem\+\_\+create}. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/odeysseus/\mbox{\hyperlink{problem_8h}{problem.\+h}}\end{DoxyCompactItemize}

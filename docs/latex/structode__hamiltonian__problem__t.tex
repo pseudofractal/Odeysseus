@@ -1,0 +1,113 @@
+\doxysection{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t Struct Reference}
+\hypertarget{structode__hamiltonian__problem__t}{}\label{structode__hamiltonian__problem__t}\index{ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}}
+
+
+Represents a Hamiltonian Initial Value Problem for a symplectic solver.  
+
+
+
+
+{\ttfamily \#include $<$hamiltonian.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\+\_\+hamiltonian\+\_\+func\+\_\+t}} \mbox{\hyperlink{structode__hamiltonian__problem__t_a3b517458e4bc23ed1f0574d2aa6f3aab}{p\+\_\+dot\+\_\+func}}
+\begin{DoxyCompactList}\small\item\em Function to compute the time derivative of momentum, {\ttfamily dp/dt}. For a standard mechanical system, this is the force function {\ttfamily F(q)}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\+\_\+hamiltonian\+\_\+func\+\_\+t}} \mbox{\hyperlink{structode__hamiltonian__problem__t_a96f55d5937c57b270d265195bbe06ad1}{q\+\_\+dot\+\_\+func}}
+\begin{DoxyCompactList}\small\item\em Function to compute the time derivative of coordinates, {\ttfamily dq/dt}. For a standard mechanical system, this is {\ttfamily p/m}. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{structode__hamiltonian__problem__t_a8f8e8b5baf0f141f83534483c3f2b8eb}{t\+\_\+initial}}
+\begin{DoxyCompactList}\small\item\em The initial time for the integration. \end{DoxyCompactList}\item 
+double \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structode__hamiltonian__problem__t_ae7582824a3dcfd6f1dbb7f15cd35951c}{q\+\_\+initial}}
+\begin{DoxyCompactList}\small\item\em Pointer to the initial coordinates. A copy is stored. \end{DoxyCompactList}\item 
+double \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structode__hamiltonian__problem__t_a95473bbac6b9696923487738a92f4570}{p\+\_\+initial}}
+\begin{DoxyCompactList}\small\item\em Pointer to the initial momenta. A copy is stored. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structode__hamiltonian__problem__t_ae2e6f682eb180acf540816918a420de3}{dim}}
+\begin{DoxyCompactList}\small\item\em The dimension of the configuration space (number of q\textquotesingle{}s and p\textquotesingle{}s). \end{DoxyCompactList}\item 
+void \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structode__hamiltonian__problem__t_a103b3086d62bdcf6883a027b6674e3a6}{params}}
+\begin{DoxyCompactList}\small\item\em User-\/defined parameters passed to the derivative functions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a Hamiltonian Initial Value Problem for a symplectic solver. 
+
+This structure encapsulates the components of a separable Hamiltonian system, where {\ttfamily H(q, p) = T(p) + V(q)}. It requires two functions\+: one for the derivative of momentum (typically the force, {\ttfamily -\/∂\+V/∂q}), and one for the derivative of position (typically {\ttfamily +∂\+T/∂p}). 
+
+\label{doc-variable-members}
+\Hypertarget{structode__hamiltonian__problem__t_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structode__hamiltonian__problem__t_ae2e6f682eb180acf540816918a420de3}\index{ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}!dim@{dim}}
+\index{dim@{dim}!ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{dim}{dim}}
+{\footnotesize\ttfamily \label{structode__hamiltonian__problem__t_ae2e6f682eb180acf540816918a420de3} 
+int ode\+\_\+hamiltonian\+\_\+problem\+\_\+t\+::dim}
+
+
+
+The dimension of the configuration space (number of q\textquotesingle{}s and p\textquotesingle{}s). 
+
+\Hypertarget{structode__hamiltonian__problem__t_a3b517458e4bc23ed1f0574d2aa6f3aab}\index{ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}!p\_dot\_func@{p\_dot\_func}}
+\index{p\_dot\_func@{p\_dot\_func}!ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{p\_dot\_func}{p\_dot\_func}}
+{\footnotesize\ttfamily \label{structode__hamiltonian__problem__t_a3b517458e4bc23ed1f0574d2aa6f3aab} 
+\mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\+\_\+hamiltonian\+\_\+func\+\_\+t}} ode\+\_\+hamiltonian\+\_\+problem\+\_\+t\+::p\+\_\+dot\+\_\+func}
+
+
+
+Function to compute the time derivative of momentum, {\ttfamily dp/dt}. For a standard mechanical system, this is the force function {\ttfamily F(q)}. 
+
+\Hypertarget{structode__hamiltonian__problem__t_a95473bbac6b9696923487738a92f4570}\index{ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}!p\_initial@{p\_initial}}
+\index{p\_initial@{p\_initial}!ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{p\_initial}{p\_initial}}
+{\footnotesize\ttfamily \label{structode__hamiltonian__problem__t_a95473bbac6b9696923487738a92f4570} 
+double\texorpdfstring{$\ast$}{*} ode\+\_\+hamiltonian\+\_\+problem\+\_\+t\+::p\+\_\+initial}
+
+
+
+Pointer to the initial momenta. A copy is stored. 
+
+\Hypertarget{structode__hamiltonian__problem__t_a103b3086d62bdcf6883a027b6674e3a6}\index{ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}!params@{params}}
+\index{params@{params}!ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{params}{params}}
+{\footnotesize\ttfamily \label{structode__hamiltonian__problem__t_a103b3086d62bdcf6883a027b6674e3a6} 
+void\texorpdfstring{$\ast$}{*} ode\+\_\+hamiltonian\+\_\+problem\+\_\+t\+::params}
+
+
+
+User-\/defined parameters passed to the derivative functions. 
+
+\Hypertarget{structode__hamiltonian__problem__t_a96f55d5937c57b270d265195bbe06ad1}\index{ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}!q\_dot\_func@{q\_dot\_func}}
+\index{q\_dot\_func@{q\_dot\_func}!ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{q\_dot\_func}{q\_dot\_func}}
+{\footnotesize\ttfamily \label{structode__hamiltonian__problem__t_a96f55d5937c57b270d265195bbe06ad1} 
+\mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\+\_\+hamiltonian\+\_\+func\+\_\+t}} ode\+\_\+hamiltonian\+\_\+problem\+\_\+t\+::q\+\_\+dot\+\_\+func}
+
+
+
+Function to compute the time derivative of coordinates, {\ttfamily dq/dt}. For a standard mechanical system, this is {\ttfamily p/m}. 
+
+\Hypertarget{structode__hamiltonian__problem__t_ae7582824a3dcfd6f1dbb7f15cd35951c}\index{ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}!q\_initial@{q\_initial}}
+\index{q\_initial@{q\_initial}!ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{q\_initial}{q\_initial}}
+{\footnotesize\ttfamily \label{structode__hamiltonian__problem__t_ae7582824a3dcfd6f1dbb7f15cd35951c} 
+double\texorpdfstring{$\ast$}{*} ode\+\_\+hamiltonian\+\_\+problem\+\_\+t\+::q\+\_\+initial}
+
+
+
+Pointer to the initial coordinates. A copy is stored. 
+
+\Hypertarget{structode__hamiltonian__problem__t_a8f8e8b5baf0f141f83534483c3f2b8eb}\index{ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}!t\_initial@{t\_initial}}
+\index{t\_initial@{t\_initial}!ode\_hamiltonian\_problem\_t@{ode\_hamiltonian\_problem\_t}}
+\doxysubsubsection{\texorpdfstring{t\_initial}{t\_initial}}
+{\footnotesize\ttfamily \label{structode__hamiltonian__problem__t_a8f8e8b5baf0f141f83534483c3f2b8eb} 
+double ode\+\_\+hamiltonian\+\_\+problem\+\_\+t\+::t\+\_\+initial}
+
+
+
+The initial time for the integration. 
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/odeysseus/\mbox{\hyperlink{hamiltonian_8h}{hamiltonian.\+h}}\end{DoxyCompactItemize}

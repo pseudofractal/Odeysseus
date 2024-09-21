@@ -1,0 +1,454 @@
+\doxysection{include/odeysseus/solvers.h File Reference}
+\hypertarget{solvers_8h}{}\label{solvers_8h}\index{include/odeysseus/solvers.h@{include/odeysseus/solvers.h}}
+
+
+Public API for all available ODE solvers.  
+
+
+{\ttfamily \#include "{}odeysseus/hamiltonian.\+h"{}}\newline
+{\ttfamily \#include "{}odeysseus/problem.\+h"{}}\newline
+{\ttfamily \#include "{}odeysseus/solution.\+h"{}}\newline
+Include dependency graph for solvers.\+h\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{solvers_8h__incl}
+\end{center}
+\end{figure}
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{solvers_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_a35d97da7803b21c37b7e5d6814442677}{ode\+\_\+solve\+\_\+forward\+\_\+euler}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an IVP using the explicit Forward Euler method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_a9ba3d65a0370b88efd1564e99b19adc7}{ode\+\_\+solve\+\_\+backward\+\_\+euler}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an IVP using the implicit Backward Euler method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_a310e137f23bb8ee389d56e85665bf90c}{ode\+\_\+solve\+\_\+rk4}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an IVP using the classic 4th-\/order Runge-\/\+Kutta method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_ae2947e9980c9592875bf045f9fb52f51}{ode\+\_\+solve\+\_\+dopri5}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double t\+\_\+final, double h\+\_\+initial, double tol\+\_\+abs, double tol\+\_\+rel)
+\begin{DoxyCompactList}\small\item\em Solves an IVP using the adaptive Dormand-\/\+Prince 5(4) method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_a9e112d0a874b21153196bfb8086994f1}{ode\+\_\+solve\+\_\+midpoint}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using the explicit Midpoint method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_aef1fd0f084baf35b44a8a036c86187ce}{ode\+\_\+solve\+\_\+heun}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using Heun\textquotesingle{}s method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_a2a3d500039bda359e7c960026c03dda5}{ode\+\_\+solve\+\_\+ralston}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using Ralston\textquotesingle{}s method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_acdb6247b03e86e266a9aecededc5bde1}{ode\+\_\+solve\+\_\+adams\+\_\+bashforth4}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using the 4-\/step Adams-\/\+Bashforth method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_aa2062b76b2f111fc51f12b4e35e1690c}{ode\+\_\+solve\+\_\+adams\+\_\+moulton4}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using the 4-\/step Adams-\/\+Moulton method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_a8e8c42ceb1b0390becdbae4e4e3db0c4}{ode\+\_\+solve\+\_\+adams\+\_\+pc4}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using the 4th-\/order Adams-\/\+Bashforth-\/\+Moulton Predictor-\/\+Corrector method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_a0dac412a6dcb14c621b3ab63e5108cd4}{ode\+\_\+solve\+\_\+implicit\+\_\+trapezoidal}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using the Implicit Trapezoidal Rule. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_a571e0f19c21859f4133ddd3b2563e536}{ode\+\_\+solve\+\_\+symplectic\+\_\+euler}} (const \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves a Hamiltonian system using the Symplectic Euler method. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{solvers_8h_ac24e68cd653b2a96d8b5f608cb1764ce}{ode\+\_\+solve\+\_\+leapfrog}} (const \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves a Hamiltonian system using the Leapfrog method. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Public API for all available ODE solvers. 
+
+\begin{DoxyAuthor}{Author}
+pseudofractal 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2024-\/04-\/21 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{solvers_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{solvers_8h_acdb6247b03e86e266a9aecededc5bde1}\index{solvers.h@{solvers.h}!ode\_solve\_adams\_bashforth4@{ode\_solve\_adams\_bashforth4}}
+\index{ode\_solve\_adams\_bashforth4@{ode\_solve\_adams\_bashforth4}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_adams\_bashforth4()}{ode\_solve\_adams\_bashforth4()}}
+{\footnotesize\ttfamily \label{solvers_8h_acdb6247b03e86e266a9aecededc5bde1} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+adams\+\_\+bashforth4 (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using the 4-\/step Adams-\/\+Bashforth method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}
+\Hypertarget{solvers_8h_aa2062b76b2f111fc51f12b4e35e1690c}\index{solvers.h@{solvers.h}!ode\_solve\_adams\_moulton4@{ode\_solve\_adams\_moulton4}}
+\index{ode\_solve\_adams\_moulton4@{ode\_solve\_adams\_moulton4}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_adams\_moulton4()}{ode\_solve\_adams\_moulton4()}}
+{\footnotesize\ttfamily \label{solvers_8h_aa2062b76b2f111fc51f12b4e35e1690c} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+adams\+\_\+moulton4 (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using the 4-\/step Adams-\/\+Moulton method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}
+\Hypertarget{solvers_8h_a8e8c42ceb1b0390becdbae4e4e3db0c4}\index{solvers.h@{solvers.h}!ode\_solve\_adams\_pc4@{ode\_solve\_adams\_pc4}}
+\index{ode\_solve\_adams\_pc4@{ode\_solve\_adams\_pc4}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_adams\_pc4()}{ode\_solve\_adams\_pc4()}}
+{\footnotesize\ttfamily \label{solvers_8h_a8e8c42ceb1b0390becdbae4e4e3db0c4} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+adams\+\_\+pc4 (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using the 4th-\/order Adams-\/\+Bashforth-\/\+Moulton Predictor-\/\+Corrector method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}
+\Hypertarget{solvers_8h_a9ba3d65a0370b88efd1564e99b19adc7}\index{solvers.h@{solvers.h}!ode\_solve\_backward\_euler@{ode\_solve\_backward\_euler}}
+\index{ode\_solve\_backward\_euler@{ode\_solve\_backward\_euler}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_backward\_euler()}{ode\_solve\_backward\_euler()}}
+{\footnotesize\ttfamily \label{solvers_8h_a9ba3d65a0370b88efd1564e99b19adc7} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+backward\+\_\+euler (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an IVP using the implicit Backward Euler method. 
+
+Solves an ordinary differential equation using the implicit Backward Euler method.
+
+This is a first-\/order implicit method, making it A-\/stable and highly suitable for "{}stiff"{} differential equations where explicit methods would fail or require prohibitively small step sizes.
+
+\begin{DoxyNote}{Note}
+At each time step, this solver must iteratively find a solution to an algebraic equation. This implementation uses a simple fixed-\/point iteration.
+\end{DoxyNote}
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The initial value problem to solve. Must not be NULL. \\
+\hline
+{\em step\+\_\+size} & The constant step size {\ttfamily h} for integration. Must be positive. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. Must be greater than the problem\textquotesingle{}s initial time. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to an {\ttfamily \doxylink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} containing the results, or NULL on failure. The caller is responsible for freeing the solution with {\ttfamily ode\+\_\+solution\+\_\+destroy}.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure.
+\end{DoxyReturn}
+Solves an IVP using the implicit Backward Euler method. \Hypertarget{solvers_8h_ae2947e9980c9592875bf045f9fb52f51}\index{solvers.h@{solvers.h}!ode\_solve\_dopri5@{ode\_solve\_dopri5}}
+\index{ode\_solve\_dopri5@{ode\_solve\_dopri5}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_dopri5()}{ode\_solve\_dopri5()}}
+{\footnotesize\ttfamily \label{solvers_8h_ae2947e9980c9592875bf045f9fb52f51} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+dopri5 (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{t\+\_\+final}{, }\item[{double}]{h\+\_\+initial}{, }\item[{double}]{tol\+\_\+abs}{, }\item[{double}]{tol\+\_\+rel}{}\end{DoxyParamCaption})}
+
+
+
+Solves an IVP using the adaptive Dormand-\/\+Prince 5(4) method. 
+
+Solves an ordinary differential equation using the adaptive Dormand-\/\+Prince 5(4) method.
+
+This is a fifth-\/order adaptive-\/step method with a fourth-\/order embedded error estimator (hence "{}5(4)"{}). It is the standard algorithm used in many scientific computing packages (e.\+g., MATLAB\textquotesingle{}s ode45) for non-\/stiff problems.
+
+The step size is automatically adjusted to meet the user-\/specified tolerances, providing an efficient and accurate solution.
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The initial value problem to solve. Must not be NULL. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. Must be greater than the problem\textquotesingle{}s initial time. \\
+\hline
+{\em h\+\_\+initial} & The initial guess for the step size. A reasonable value is often {\ttfamily (t\+\_\+final -\/ t\+\_\+initial) / 100.\+0}. \\
+\hline
+{\em tol\+\_\+abs} & The absolute error tolerance. \\
+\hline
+{\em tol\+\_\+rel} & The relative error tolerance. The error at each step is controlled to be less than {\ttfamily tol\+\_\+abs + tol\+\_\+rel \texorpdfstring{$\ast$}{*} \texorpdfstring{$\vert$}{|}y\texorpdfstring{$\vert$}{|}}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to an {\ttfamily \doxylink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} containing the results, or NULL on failure. The caller is responsible for freeing the solution with {\ttfamily ode\+\_\+solution\+\_\+destroy}.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+{\em h\+\_\+initial} & The initial step size. \\
+\hline
+{\em tol\+\_\+abs} & The absolute error tolerance. \\
+\hline
+{\em tol\+\_\+rel} & The relative error tolerance. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure.
+\end{DoxyReturn}
+Solves an IVP using the adaptive Dormand-\/\+Prince 5(4) method. \Hypertarget{solvers_8h_a35d97da7803b21c37b7e5d6814442677}\index{solvers.h@{solvers.h}!ode\_solve\_forward\_euler@{ode\_solve\_forward\_euler}}
+\index{ode\_solve\_forward\_euler@{ode\_solve\_forward\_euler}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_forward\_euler()}{ode\_solve\_forward\_euler()}}
+{\footnotesize\ttfamily \label{solvers_8h_a35d97da7803b21c37b7e5d6814442677} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+forward\+\_\+euler (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an IVP using the explicit Forward Euler method. 
+
+Solves a Hamiltonian IVP using the Symplectic Euler method.
+
+This is a first-\/order method, simple but often unstable. It is suitable for quick prototypes or non-\/stiff problems where high accuracy is not required.
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The initial value problem to solve. Must not be NULL. \\
+\hline
+{\em step\+\_\+size} & The constant step size {\ttfamily h} for integration. Must be positive. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. Must be greater than the problem\textquotesingle{}s initial time. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to an {\ttfamily \doxylink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} containing the results, or NULL on failure. The caller is responsible for freeing the solution with {\ttfamily ode\+\_\+solution\+\_\+destroy}.
+\end{DoxyReturn}
+This is a first-\/order, explicit symplectic integrator. Unlike standard integrators, it is designed to conserve the symplectic form of Hamiltonian systems, which results in excellent long-\/term energy stability (the energy does not systematically drift). It is the method of choice for many problems in mechanics and astronomy.
+
+The full state vector in the returned {\ttfamily \doxylink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} is arranged as {\ttfamily \mbox{[}q\+\_\+0, q\+\_\+1, ..., p\+\_\+0, p\+\_\+1, ...\mbox{]}}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The Hamiltonian problem to solve. Must not be NULL. \\
+\hline
+{\em step\+\_\+size} & The constant step size {\ttfamily h} for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to an {\ttfamily \doxylink{structode__solution__t}{ode\+\_\+solution\+\_\+t}}, or NULL on failure.
+\end{DoxyReturn}
+Solves an ordinary differential equation using the Forward Euler method.
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure.
+\end{DoxyReturn}
+Solves an IVP using the explicit Forward Euler method. \Hypertarget{solvers_8h_aef1fd0f084baf35b44a8a036c86187ce}\index{solvers.h@{solvers.h}!ode\_solve\_heun@{ode\_solve\_heun}}
+\index{ode\_solve\_heun@{ode\_solve\_heun}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_heun()}{ode\_solve\_heun()}}
+{\footnotesize\ttfamily \label{solvers_8h_aef1fd0f084baf35b44a8a036c86187ce} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+heun (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using Heun\textquotesingle{}s method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}
+\Hypertarget{solvers_8h_a0dac412a6dcb14c621b3ab63e5108cd4}\index{solvers.h@{solvers.h}!ode\_solve\_implicit\_trapezoidal@{ode\_solve\_implicit\_trapezoidal}}
+\index{ode\_solve\_implicit\_trapezoidal@{ode\_solve\_implicit\_trapezoidal}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_implicit\_trapezoidal()}{ode\_solve\_implicit\_trapezoidal()}}
+{\footnotesize\ttfamily \label{solvers_8h_a0dac412a6dcb14c621b3ab63e5108cd4} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+implicit\+\_\+trapezoidal (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using the Implicit Trapezoidal Rule. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}
+\Hypertarget{solvers_8h_ac24e68cd653b2a96d8b5f608cb1764ce}\index{solvers.h@{solvers.h}!ode\_solve\_leapfrog@{ode\_solve\_leapfrog}}
+\index{ode\_solve\_leapfrog@{ode\_solve\_leapfrog}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_leapfrog()}{ode\_solve\_leapfrog()}}
+{\footnotesize\ttfamily \label{solvers_8h_ac24e68cd653b2a96d8b5f608cb1764ce} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+leapfrog (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves a Hamiltonian system using the Leapfrog method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The Hamiltonian problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}
+\Hypertarget{solvers_8h_a9e112d0a874b21153196bfb8086994f1}\index{solvers.h@{solvers.h}!ode\_solve\_midpoint@{ode\_solve\_midpoint}}
+\index{ode\_solve\_midpoint@{ode\_solve\_midpoint}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_midpoint()}{ode\_solve\_midpoint()}}
+{\footnotesize\ttfamily \label{solvers_8h_a9e112d0a874b21153196bfb8086994f1} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+midpoint (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using the explicit Midpoint method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}
+\Hypertarget{solvers_8h_a2a3d500039bda359e7c960026c03dda5}\index{solvers.h@{solvers.h}!ode\_solve\_ralston@{ode\_solve\_ralston}}
+\index{ode\_solve\_ralston@{ode\_solve\_ralston}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_ralston()}{ode\_solve\_ralston()}}
+{\footnotesize\ttfamily \label{solvers_8h_a2a3d500039bda359e7c960026c03dda5} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+ralston (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using Ralston\textquotesingle{}s method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}
+\Hypertarget{solvers_8h_a310e137f23bb8ee389d56e85665bf90c}\index{solvers.h@{solvers.h}!ode\_solve\_rk4@{ode\_solve\_rk4}}
+\index{ode\_solve\_rk4@{ode\_solve\_rk4}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_rk4()}{ode\_solve\_rk4()}}
+{\footnotesize\ttfamily \label{solvers_8h_a310e137f23bb8ee389d56e85665bf90c} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+rk4 (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an IVP using the classic 4th-\/order Runge-\/\+Kutta method. 
+
+Solves an ordinary differential equation using the 4th-\/order Runge-\/\+Kutta method.
+
+This is a fourth-\/order, fixed-\/step-\/size method. It offers a good balance between accuracy and computational cost for a wide variety of non-\/stiff problems.
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The initial value problem to solve. Must not be NULL. \\
+\hline
+{\em step\+\_\+size} & The constant step size {\ttfamily h} for integration. Must be positive. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. Must be greater than the problem\textquotesingle{}s initial time. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to an {\ttfamily \doxylink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} containing the results, or NULL on failure. The caller is responsible for freeing the solution with {\ttfamily ode\+\_\+solution\+\_\+destroy}.
+\end{DoxyReturn}
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure.
+\end{DoxyReturn}
+Solves an IVP using the classic 4th-\/order Runge-\/\+Kutta method. \begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{sho_rk4_8c-example}{sho\+\_\+rk4.\+c}}.\end{Desc}
+\Hypertarget{solvers_8h_a571e0f19c21859f4133ddd3b2563e536}\index{solvers.h@{solvers.h}!ode\_solve\_symplectic\_euler@{ode\_solve\_symplectic\_euler}}
+\index{ode\_solve\_symplectic\_euler@{ode\_solve\_symplectic\_euler}!solvers.h@{solvers.h}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_symplectic\_euler()}{ode\_solve\_symplectic\_euler()}}
+{\footnotesize\ttfamily \label{solvers_8h_a571e0f19c21859f4133ddd3b2563e536} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+symplectic\+\_\+euler (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves a Hamiltonian system using the Symplectic Euler method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The Hamiltonian problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure.
+\end{DoxyReturn}
+Solves a Hamiltonian system using the Symplectic Euler method. 

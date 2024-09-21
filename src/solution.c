@@ -1,6 +1,13 @@
+/**
+ * @file solution.c
+ * @brief Implementation of the memory management for the ode_solution_t struct.
+ */
 #include <odeysseus/solution.h>
 #include <stdlib.h>
 
+/**
+ * @brief See header ::ode_solution_destroy
+ */
 void ode_solution_destroy(ode_solution_t *solution) {
   if (!solution) {
     return;

@@ -1,0 +1,9 @@
+<map id="src/hamiltonian_problem.c" name="src/hamiltonian_problem.c">
+<area shape="rect" id="Node000001" title="Implements create/destroy functions for Hamiltonian problems." alt="" coords="151,5,345,33"/>
+<area shape="rect" id="Node000002" href="$hamiltonian_8h.html" title="Defines structures and functions for Hamiltonian systems." alt="" coords="5,81,190,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,36,139,76,137,71,220,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="214,81,283,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="251,34,251,65,246,65,246,34"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="306,81,377,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="266,31,315,69,312,73,263,36"/>
+</map>

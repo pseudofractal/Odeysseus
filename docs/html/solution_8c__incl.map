@@ -1,0 +1,7 @@
+<map id="src/solution.c" name="src/solution.c">
+<area shape="rect" id="Node000001" title="Implementation of the memory management for the ode_solution_t struct." alt="" coords="99,5,206,33"/>
+<area shape="rect" id="Node000002" href="$solution_8h.html" title="Defines the structure and functions for handling solver results." alt="" coords="5,81,164,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,35,109,71,105,68,138,32"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="187,81,256,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,32,201,68,197,71,163,35"/>
+</map>

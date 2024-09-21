@@ -1,0 +1,48 @@
+\doxysection{hamiltonian.\+h}
+\hypertarget{hamiltonian_8h_source}{}\label{hamiltonian_8h_source}\index{include/odeysseus/hamiltonian.h@{include/odeysseus/hamiltonian.h}}
+\mbox{\hyperlink{hamiltonian_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Copyright\ (c)\ 2024\ pseudofractal}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#ifndef\ INCLUDE\_ODEYSSEUS\_HAMILTONIAN\_H\_}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#define\ INCLUDE\_ODEYSSEUS\_HAMILTONIAN\_H\_}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00019\ \textcolor{keyword}{extern}\ \textcolor{stringliteral}{"{}C"{}}\ \{}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00036\ \textcolor{keyword}{typedef}\ void\ (*\mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\_hamiltonian\_func\_t}})(\textcolor{keywordtype}{double}\ t,\ \textcolor{keywordtype}{int}\ dim,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ q[],}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ p[],\ \textcolor{keywordtype}{double}\ deriv[],}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ *params);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00050\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00055\ \ \ \mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\_hamiltonian\_func\_t}}\ \mbox{\hyperlink{structode__hamiltonian__problem__t_a3b517458e4bc23ed1f0574d2aa6f3aab}{p\_dot\_func}};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00061\ \ \ \mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\_hamiltonian\_func\_t}}\ \mbox{\hyperlink{structode__hamiltonian__problem__t_a96f55d5937c57b270d265195bbe06ad1}{q\_dot\_func}};}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00066\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{structode__hamiltonian__problem__t_a8f8e8b5baf0f141f83534483c3f2b8eb}{t\_initial}};}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00071\ \ \ \textcolor{keywordtype}{double}\ *\mbox{\hyperlink{structode__hamiltonian__problem__t_ae7582824a3dcfd6f1dbb7f15cd35951c}{q\_initial}};}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00076\ \ \ \textcolor{keywordtype}{double}\ *\mbox{\hyperlink{structode__hamiltonian__problem__t_a95473bbac6b9696923487738a92f4570}{p\_initial}};}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00081\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structode__hamiltonian__problem__t_ae2e6f682eb180acf540816918a420de3}{dim}};}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00086\ \ \ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{structode__hamiltonian__problem__t_a103b3086d62bdcf6883a027b6674e3a6}{params}};}
+\DoxyCodeLine{00087\ \}\ \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\_hamiltonian\_problem\_t}};}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00101\ \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\_hamiltonian\_problem\_t}}\ *}
+\DoxyCodeLine{00102\ \mbox{\hyperlink{hamiltonian_8h_a234936764ee5d5a0a1ac1eb63d662064}{ode\_hamiltonian\_problem\_create}}(\mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\_hamiltonian\_func\_t}}\ p\_dot\_func,}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{hamiltonian_8h_a20b499f5652c01fb9e1e22c292ddc27f}{ode\_hamiltonian\_func\_t}}\ q\_dot\_func,}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ t\_initial,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ q\_initial[],}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ p\_initial[],\ \textcolor{keywordtype}{int}\ dim,\ \textcolor{keywordtype}{void}\ *params);}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00111\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{hamiltonian_8h_a7353e280f9eb86c81d7483ec511b19a4}{ode\_hamiltonian\_problem\_destroy}}(\mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\_hamiltonian\_problem\_t}}\ *problem);}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#ifdef\ \_\_cplusplus}}
+\DoxyCodeLine{00114\ \}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ INCLUDE\_ODEYSSEUS\_HAMILTONIAN\_H\_}}
+
+\end{DoxyCode}

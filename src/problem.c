@@ -1,7 +1,15 @@
+/**
+ * @file problem.c
+ * @brief Implementation of functions for creating and destroying an
+ * ode_problem_t.
+ */
 #include <odeysseus/problem.h>
 #include <stdlib.h>
 #include <string.h>
 
+/**
+ * @brief See header ::ode_problem_create
+ */
 ode_problem_t *ode_problem_create(ode_function_t func, double t_initial,
                                   const double y_initial[], int dim,
                                   void *params) {
@@ -29,6 +37,9 @@ ode_problem_t *ode_problem_create(ode_function_t func, double t_initial,
   return problem;
 }
 
+/**
+ * @brief See header ::ode_problem_destroy
+ */
 void ode_problem_destroy(ode_problem_t *problem) {
   if (problem) {
     free(problem->y_initial);

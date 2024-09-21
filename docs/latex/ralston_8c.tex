@@ -1,0 +1,73 @@
+\doxysection{src/solvers/ralston.c File Reference}
+\hypertarget{ralston_8c}{}\label{ralston_8c}\index{src/solvers/ralston.c@{src/solvers/ralston.c}}
+
+
+Implementation of Ralston\textquotesingle{}s method for ODE integration.  
+
+
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$odeysseus/solvers.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for ralston.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{ralston_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{ralston_8c_a2a3d500039bda359e7c960026c03dda5}{ode\+\_\+solve\+\_\+ralston}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using Ralston\textquotesingle{}s method. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of Ralston\textquotesingle{}s method for ODE integration. 
+
+This file contains the implementation for {\ttfamily ode\+\_\+solve\+\_\+ralston}, a second-\/order explicit Runge-\/\+Kutta method. It is optimized to have the minimum local truncation error for a two-\/stage, second-\/order method.\hypertarget{symplectic__euler_8c_characteristics}{}\doxysubsection{\texorpdfstring{Characteristics}{Characteristics}}\label{symplectic__euler_8c_characteristics}
+
+\begin{DoxyItemize}
+\item {\bfseries{Explicit\+:}} The next state is calculated based only on the current state.
+\item {\bfseries{Second-\/\+Order Accurate\+:}} The global error is O(h\texorpdfstring{$^\wedge$}{\string^}2).
+\item {\bfseries{Two Stages\+:}} It requires two evaluations of the ODE function {\ttfamily f} per step.
+\item {\bfseries{Error-\/\+Optimized\+:}} The coefficients are chosen to minimize the local error bound.
+\end{DoxyItemize}\hypertarget{symplectic__euler_8c_update_rule}{}\doxysubsection{\texorpdfstring{The Update Rule (Predictor-\/\+Corrector Form)}{The Update Rule (Predictor-\/\+Corrector Form)}}\label{symplectic__euler_8c_update_rule}
+
+\begin{DoxyEnumerate}
+\item {\ttfamily k1 = f(t\+\_\+i, y\+\_\+i)}
+\item {\ttfamily k2 = f(t\+\_\+i + (2/3)h, y\+\_\+i + (2/3)h \texorpdfstring{$\ast$}{*} k1)}
+\item {\ttfamily y\+\_\+\{i+1\} = y\+\_\+i + h \texorpdfstring{$\ast$}{*} ( (1/4)k1 + (3/4)k2 )}
+\end{DoxyEnumerate}
+
+\begin{DoxySeeAlso}{See also}
+\href{https://en.wikipedia.org/wiki/Runge\%E2\%80\%93Kutta_methods\#Second-order_methods_with_two_stages}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Runge\%\+E2\%80\%93\+Kutta\+\_\+methods\#\+Second-\/order\+\_\+methods\+\_\+with\+\_\+two\+\_\+stages}} 
+\end{DoxySeeAlso}
+
+
+\label{doc-func-members}
+\Hypertarget{ralston_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{ralston_8c_a2a3d500039bda359e7c960026c03dda5}\index{ralston.c@{ralston.c}!ode\_solve\_ralston@{ode\_solve\_ralston}}
+\index{ode\_solve\_ralston@{ode\_solve\_ralston}!ralston.c@{ralston.c}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_ralston()}{ode\_solve\_ralston()}}
+{\footnotesize\ttfamily \label{ralston_8c_a2a3d500039bda359e7c960026c03dda5} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+ralston (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using Ralston\textquotesingle{}s method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}

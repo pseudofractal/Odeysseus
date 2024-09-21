@@ -1,0 +1,127 @@
+\doxysection{ode\+\_\+solution\+\_\+t Struct Reference}
+\hypertarget{structode__solution__t}{}\label{structode__solution__t}\index{ode\_solution\_t@{ode\_solution\_t}}
+
+
+Stores the results produced by an ODE solver.  
+
+
+
+
+{\ttfamily \#include $<$solution.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structode__solution__t_ae430be4136744c6ee2ed76e09739201f}{num\+\_\+steps}}
+\begin{DoxyCompactList}\small\item\em Number of time steps in the solution. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{structode__solution__t_a9bf95e9409067b90c6de4836e815d856}{dim}}
+\begin{DoxyCompactList}\small\item\em Dimension of the state vector. \end{DoxyCompactList}\item 
+double \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structode__solution__t_ad5e0c9ca5bfbcafbb1e9139e1658a1cf}{times}}
+\begin{DoxyCompactList}\small\item\em Array of time points. \end{DoxyCompactList}\item 
+double \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{structode__solution__t_ae1181388089456c66081ea5056e2b3f4}{states}}
+\begin{DoxyCompactList}\small\item\em 2D array of state vectors. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Stores the results produced by an ODE solver. 
+
+This structure contains\+:
+\begin{DoxyItemize}
+\item The number of time steps in the computed solution ({\ttfamily num\+\_\+steps})
+\item The dimension of the system ({\ttfamily dim})
+\item An array of time points ({\ttfamily times})
+\item A 2D array of state vectors ({\ttfamily states}) with the indexing \mbox{[}num\+\_\+steps\mbox{]}\mbox{[}dim\mbox{]}
+\end{DoxyItemize}
+
+The solver fills this structure after integrating an ODE problem. Each entry in {\ttfamily times} corresponds to a row in {\ttfamily states}, where\+:
+\begin{DoxyItemize}
+\item {\ttfamily times\mbox{[}i\mbox{]}} is the time at step {\ttfamily i}
+\item {\ttfamily states\mbox{[}i\mbox{]}} is an array of length {\ttfamily dim} containing the state vector at that time
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Memory for this struct and its arrays is allocated by the library. The user must call \doxylink{solution_8h_a97495d608a9d33b8c664bb5a26ea339d}{ode\+\_\+solution\+\_\+destroy} to free it when done.
+\end{DoxyNote}
+\begin{DoxySeeAlso}{See also}
+\doxylink{solution_8h_a97495d608a9d33b8c664bb5a26ea339d}{ode\+\_\+solution\+\_\+destroy}
+\end{DoxySeeAlso}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{comment}{//\ Example:\ Accessing\ the\ solution}}
+\DoxyCodeLine{\textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ solution-\/>num\_steps;\ i++)\ \{}
+\DoxyCodeLine{\ \ \ \ printf(\textcolor{stringliteral}{"{}t\ =\ \%f:\ "{}},\ solution-\/>times[i]);}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ j\ =\ 0;\ j\ <\ solution-\/>dim;\ j++)\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ printf(\textcolor{stringliteral}{"{}\%f\ "{}},\ solution-\/>states[i][j]);}
+\DoxyCodeLine{\ \ \ \ \}}
+\DoxyCodeLine{\ \ \ \ printf(\textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+ \begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{sho_rk4_8c-example}{sho\+\_\+rk4.\+c}}.\end{Desc}
+
+
+\label{doc-variable-members}
+\Hypertarget{structode__solution__t_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structode__solution__t_a9bf95e9409067b90c6de4836e815d856}\index{ode\_solution\_t@{ode\_solution\_t}!dim@{dim}}
+\index{dim@{dim}!ode\_solution\_t@{ode\_solution\_t}}
+\doxysubsubsection{\texorpdfstring{dim}{dim}}
+{\footnotesize\ttfamily \label{structode__solution__t_a9bf95e9409067b90c6de4836e815d856} 
+int ode\+\_\+solution\+\_\+t\+::dim}
+
+
+
+Dimension of the state vector. 
+
+This is the number of variables in the ODE system. \Hypertarget{structode__solution__t_ae430be4136744c6ee2ed76e09739201f}\index{ode\_solution\_t@{ode\_solution\_t}!num\_steps@{num\_steps}}
+\index{num\_steps@{num\_steps}!ode\_solution\_t@{ode\_solution\_t}}
+\doxysubsubsection{\texorpdfstring{num\_steps}{num\_steps}}
+{\footnotesize\ttfamily \label{structode__solution__t_ae430be4136744c6ee2ed76e09739201f} 
+int ode\+\_\+solution\+\_\+t\+::num\+\_\+steps}
+
+
+
+Number of time steps in the solution. 
+
+This is the length of the {\ttfamily times} array and the number of rows in {\ttfamily states}. \begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{sho_rk4_8c-example}{sho\+\_\+rk4.\+c}}.\end{Desc}
+\Hypertarget{structode__solution__t_ae1181388089456c66081ea5056e2b3f4}\index{ode\_solution\_t@{ode\_solution\_t}!states@{states}}
+\index{states@{states}!ode\_solution\_t@{ode\_solution\_t}}
+\doxysubsubsection{\texorpdfstring{states}{states}}
+{\footnotesize\ttfamily \label{structode__solution__t_ae1181388089456c66081ea5056e2b3f4} 
+double\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} ode\+\_\+solution\+\_\+t\+::states}
+
+
+
+2D array of state vectors. 
+
+Indexed as {\ttfamily states\mbox{[}step\mbox{]}\mbox{[}variable\mbox{]}}\+:
+\begin{DoxyItemize}
+\item Outer index\+: time step (0 to {\ttfamily num\+\_\+steps -\/ 1})
+\item Inner index\+: variable index (0 to {\ttfamily dim -\/ 1})
+\end{DoxyItemize}
+
+Each row is a dynamically allocated array of length {\ttfamily dim}. \begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{sho_rk4_8c-example}{sho\+\_\+rk4.\+c}}.\end{Desc}
+\Hypertarget{structode__solution__t_ad5e0c9ca5bfbcafbb1e9139e1658a1cf}\index{ode\_solution\_t@{ode\_solution\_t}!times@{times}}
+\index{times@{times}!ode\_solution\_t@{ode\_solution\_t}}
+\doxysubsubsection{\texorpdfstring{times}{times}}
+{\footnotesize\ttfamily \label{structode__solution__t_ad5e0c9ca5bfbcafbb1e9139e1658a1cf} 
+double\texorpdfstring{$\ast$}{*} ode\+\_\+solution\+\_\+t\+::times}
+
+
+
+Array of time points. 
+
+Length is {\ttfamily num\+\_\+steps}. Each {\ttfamily times\mbox{[}i\mbox{]}} corresponds to the time for {\ttfamily states\mbox{[}i\mbox{]}}. \begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{sho_rk4_8c-example}{sho\+\_\+rk4.\+c}}.\end{Desc}
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include/odeysseus/\mbox{\hyperlink{solution_8h}{solution.\+h}}\end{DoxyCompactItemize}

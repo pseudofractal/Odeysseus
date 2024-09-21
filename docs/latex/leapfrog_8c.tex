@@ -1,0 +1,72 @@
+\doxysection{src/solvers/leapfrog.c File Reference}
+\hypertarget{leapfrog_8c}{}\label{leapfrog_8c}\index{src/solvers/leapfrog.c@{src/solvers/leapfrog.c}}
+
+
+Implementation of the Leapfrog integration method (Position Verlet).  
+
+
+{\ttfamily \#include $<$odeysseus/solvers.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$math.\+h$>$}\newline
+Include dependency graph for leapfrog.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{leapfrog_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{leapfrog_8c_ac24e68cd653b2a96d8b5f608cb1764ce}{ode\+\_\+solve\+\_\+leapfrog}} (const \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves a Hamiltonian system using the Leapfrog method. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the Leapfrog integration method (Position Verlet). 
+
+This file contains the implementation for {\ttfamily ode\+\_\+solve\+\_\+leapfrog}, a second-\/order symplectic integrator for Hamiltonian systems.\hypertarget{symplectic__euler_8c_characteristics}{}\doxysubsection{\texorpdfstring{Characteristics}{Characteristics}}\label{symplectic__euler_8c_characteristics}
+
+\begin{DoxyItemize}
+\item {\bfseries{Symplectic\+:}} It preserves the symplectic structure of Hamiltonian systems, making it excellent for long-\/term simulations of physical systems where energy conservation is critical.
+\item {\bfseries{Second-\/\+Order Accurate\+:}} The global error is O(h\texorpdfstring{$^\wedge$}{\string^}2), which is an improvement over the first-\/order Symplectic Euler method.
+\item {\bfseries{Time-\/\+Reversible\+:}} The method is symmetric in time.
+\end{DoxyItemize}\hypertarget{symplectic__euler_8c_update_rule}{}\doxysubsection{\texorpdfstring{The Update Rule (Predictor-\/\+Corrector Form)}{The Update Rule (Predictor-\/\+Corrector Form)}}\label{symplectic__euler_8c_update_rule}
+The Leapfrog method involves half-\/step updates for momentum and full-\/step updates for position, "{}leaping"{} over each other.
+\begin{DoxyEnumerate}
+\item Update momentum by a half step\+: {\ttfamily p\+\_\+\{i+1/2\} = p\+\_\+i + (h/2) \texorpdfstring{$\ast$}{*} F(q\+\_\+i)}
+\item Update position by a full step\+: {\ttfamily q\+\_\+\{i+1\} = q\+\_\+i + h \texorpdfstring{$\ast$}{*} V(p\+\_\+\{i+1/2\})}
+\item Update momentum by the second half step\+: {\ttfamily p\+\_\+\{i+1\} = p\+\_\+\{i+1/2\} + (h/2) \texorpdfstring{$\ast$}{*} F(q\+\_\+\{i+1\})} (Where F = dp/dt and V = dq/dt)
+\end{DoxyEnumerate}
+
+\begin{DoxySeeAlso}{See also}
+\href{https://en.wikipedia.org/wiki/Leapfrog_integration}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Leapfrog\+\_\+integration}} 
+\end{DoxySeeAlso}
+
+
+\label{doc-func-members}
+\Hypertarget{leapfrog_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{leapfrog_8c_ac24e68cd653b2a96d8b5f608cb1764ce}\index{leapfrog.c@{leapfrog.c}!ode\_solve\_leapfrog@{ode\_solve\_leapfrog}}
+\index{ode\_solve\_leapfrog@{ode\_solve\_leapfrog}!leapfrog.c@{leapfrog.c}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_leapfrog()}{ode\_solve\_leapfrog()}}
+{\footnotesize\ttfamily \label{leapfrog_8c_ac24e68cd653b2a96d8b5f608cb1764ce} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+leapfrog (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__hamiltonian__problem__t}{ode\+\_\+hamiltonian\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves a Hamiltonian system using the Leapfrog method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The Hamiltonian problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}

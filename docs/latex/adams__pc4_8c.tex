@@ -1,0 +1,67 @@
+\doxysection{src/solvers/adams\+\_\+pc4.c File Reference}
+\hypertarget{adams__pc4_8c}{}\label{adams__pc4_8c}\index{src/solvers/adams\_pc4.c@{src/solvers/adams\_pc4.c}}
+
+
+Implementation of the 4th-\/order Adams Predictor-\/\+Corrector method.  
+
+
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$odeysseus/solvers.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for adams\+\_\+pc4.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{adams__pc4_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{adams__pc4_8c_a8e8c42ceb1b0390becdbae4e4e3db0c4}{ode\+\_\+solve\+\_\+adams\+\_\+pc4}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using the 4th-\/order Adams-\/\+Bashforth-\/\+Moulton Predictor-\/\+Corrector method. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the 4th-\/order Adams Predictor-\/\+Corrector method. 
+
+This file contains the implementation for {\ttfamily ode\+\_\+solve\+\_\+adams\+\_\+pc4}, a fourth-\/order Adams-\/\+Bashforth-\/\+Moulton predictor-\/corrector method.\hypertarget{symplectic__euler_8c_characteristics}{}\doxysubsection{\texorpdfstring{Characteristics}{Characteristics}}\label{symplectic__euler_8c_characteristics}
+
+\begin{DoxyItemize}
+\item {\bfseries{Explicit\+:}} Although it uses an implicit method (Adams-\/\+Moulton) for the corrector step, the overall scheme is explicit because the implicit equation is evaluated once using the predicted value, not solved iteratively.
+\item {\bfseries{Fourth-\/\+Order Accurate\+:}} The global error is O(h\texorpdfstring{$^\wedge$}{\string^}4).
+\item {\bfseries{Very Efficient\+:}} Requires only two function evaluations per step after startup, while achieving the same order of accuracy as RK4 (which needs four).
+\end{DoxyItemize}\hypertarget{rk4_8c_implementation_details}{}\doxysubsection{\texorpdfstring{Implementation Details}{Implementation Details}}\label{rk4_8c_implementation_details}
+This method uses Adams-\/\+Bashforth 4 to "{}predict"{} a value for the next step, then uses that prediction to evaluate the derivative, and finally uses the Adams-\/\+Moulton 4 formula to "{}correct"{} the value. This avoids the costly fixed-\/point iteration of a standalone implicit solver.
+
+\begin{DoxySeeAlso}{See also}
+\href{https://en.wikipedia.org/wiki/Linear_multistep_method}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Linear\+\_\+multistep\+\_\+method}} 
+\end{DoxySeeAlso}
+
+
+\label{doc-func-members}
+\Hypertarget{adams__pc4_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{adams__pc4_8c_a8e8c42ceb1b0390becdbae4e4e3db0c4}\index{adams\_pc4.c@{adams\_pc4.c}!ode\_solve\_adams\_pc4@{ode\_solve\_adams\_pc4}}
+\index{ode\_solve\_adams\_pc4@{ode\_solve\_adams\_pc4}!adams\_pc4.c@{adams\_pc4.c}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_adams\_pc4()}{ode\_solve\_adams\_pc4()}}
+{\footnotesize\ttfamily \label{adams__pc4_8c_a8e8c42ceb1b0390becdbae4e4e3db0c4} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+adams\+\_\+pc4 (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using the 4th-\/order Adams-\/\+Bashforth-\/\+Moulton Predictor-\/\+Corrector method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}

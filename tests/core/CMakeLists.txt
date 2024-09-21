@@ -1,8 +1,9 @@
-# Create executables for test
-add_executable(core_tests test_problem.c)
+# Test for standard problem creation
+add_executable(problem_core_test test_problem.c)
+target_link_libraries(problem_core_test PRIVATE odeysseus)
+add_test(NAME problem_core_test COMMAND problem_core_test)
 
-# Link the library
-target_link_libraries(core_tests PRIVATE odeysseus)
-
-# Register this executable with CTest
-add_test(NAME problem_core_test COMMAND core_tests)
+# Test for Hamiltonian problem creation
+add_executable(hamiltonian_problem_core_test test_hamiltonian_problem.c)
+target_link_libraries(hamiltonian_problem_core_test PRIVATE odeysseus)
+add_test(NAME hamiltonian_problem_core_test COMMAND hamiltonian_problem_core_test)

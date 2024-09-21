@@ -9,6 +9,11 @@
  * @date 2024-04-20
  */
 
+#ifdef __cplusplus
+// No name mangling
+extern "C" {
+#endif
+
 /**
  * @struct ode_solution_t
  * @brief Stores the results produced by an ODE solver.
@@ -88,5 +93,9 @@ typedef struct {
  * the function does nothing.
  */
 void ode_solution_destroy(ode_solution_t *solution);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif // INCLUDE_ODEYSSEUS_SOLUTION_H_

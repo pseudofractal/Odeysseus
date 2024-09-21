@@ -1,0 +1,69 @@
+\doxysection{src/solvers/implicit\+\_\+trapezoidal.c File Reference}
+\hypertarget{implicit__trapezoidal_8c}{}\label{implicit__trapezoidal_8c}\index{src/solvers/implicit\_trapezoidal.c@{src/solvers/implicit\_trapezoidal.c}}
+
+
+Implementation of the Implicit Trapezoidal Rule.  
+
+
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$odeysseus/solvers.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for implicit\+\_\+trapezoidal.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{implicit__trapezoidal_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{implicit__trapezoidal_8c_a0dac412a6dcb14c621b3ab63e5108cd4}{ode\+\_\+solve\+\_\+implicit\+\_\+trapezoidal}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using the Implicit Trapezoidal Rule. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of the Implicit Trapezoidal Rule. 
+
+This file contains the implementation for {\ttfamily ode\+\_\+solve\+\_\+implicit\+\_\+trapezoidal}, a second-\/order implicit solver.\hypertarget{symplectic__euler_8c_characteristics}{}\doxysubsection{\texorpdfstring{Characteristics}{Characteristics}}\label{symplectic__euler_8c_characteristics}
+
+\begin{DoxyItemize}
+\item {\bfseries{Implicit\+:}} Requires solving an algebraic equation at each time step.
+\item {\bfseries{A-\/\+Stable\+:}} Excellent for stiff differential equations.
+\item {\bfseries{Second-\/\+Order Accurate\+:}} Global error is O(h\texorpdfstring{$^\wedge$}{\string^}2).
+\item {\bfseries{Symplectic\+:}} Preserves the geometric structure of Hamiltonian systems.
+\item {\bfseries{Time-\/\+Reversible\+:}} The method is symmetric in time.
+\end{DoxyItemize}\hypertarget{rk4_8c_implementation_details}{}\doxysubsection{\texorpdfstring{Implementation Details}{Implementation Details}}\label{rk4_8c_implementation_details}
+The implicit equation is solved using a fixed-\/point iteration, similar to the implementation of the Backward Euler method. If the iteration fails to converge, the solver fails.
+
+\begin{DoxySeeAlso}{See also}
+\href{https://en.wikipedia.org/wiki/Trapezoidal_rule_(differential_equations)}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Trapezoidal\+\_\+rule\+\_\+(differential\+\_\+equations)}} 
+\end{DoxySeeAlso}
+
+
+\label{doc-func-members}
+\Hypertarget{implicit__trapezoidal_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{implicit__trapezoidal_8c_a0dac412a6dcb14c621b3ab63e5108cd4}\index{implicit\_trapezoidal.c@{implicit\_trapezoidal.c}!ode\_solve\_implicit\_trapezoidal@{ode\_solve\_implicit\_trapezoidal}}
+\index{ode\_solve\_implicit\_trapezoidal@{ode\_solve\_implicit\_trapezoidal}!implicit\_trapezoidal.c@{implicit\_trapezoidal.c}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_implicit\_trapezoidal()}{ode\_solve\_implicit\_trapezoidal()}}
+{\footnotesize\ttfamily \label{implicit__trapezoidal_8c_a0dac412a6dcb14c621b3ab63e5108cd4} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+implicit\+\_\+trapezoidal (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using the Implicit Trapezoidal Rule. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}

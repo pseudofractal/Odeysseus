@@ -1,0 +1,71 @@
+\doxysection{src/solvers/heun.c File Reference}
+\hypertarget{heun_8c}{}\label{heun_8c}\index{src/solvers/heun.c@{src/solvers/heun.c}}
+
+
+Implementation of Heun\textquotesingle{}s method (Improved Euler).  
+
+
+{\ttfamily \#include $<$math.\+h$>$}\newline
+{\ttfamily \#include $<$odeysseus/solvers.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+Include dependency graph for heun.\+c\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{heun_8c__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{heun_8c_aef1fd0f084baf35b44a8a036c86187ce}{ode\+\_\+solve\+\_\+heun}} (const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem, double step\+\_\+size, double t\+\_\+final)
+\begin{DoxyCompactList}\small\item\em Solves an ordinary differential equation using Heun\textquotesingle{}s method. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementation of Heun\textquotesingle{}s method (Improved Euler). 
+
+This file contains the implementation for {\ttfamily ode\+\_\+solve\+\_\+heun}, a second-\/order explicit Runge-\/\+Kutta method. It is often described as a simple predictor-\/corrector method.\hypertarget{symplectic__euler_8c_characteristics}{}\doxysubsection{\texorpdfstring{Characteristics}{Characteristics}}\label{symplectic__euler_8c_characteristics}
+
+\begin{DoxyItemize}
+\item {\bfseries{Explicit\+:}} The next state is calculated based only on the current state.
+\item {\bfseries{Second-\/\+Order Accurate\+:}} The global error is O(h\texorpdfstring{$^\wedge$}{\string^}2).
+\item {\bfseries{Two Stages\+:}} It requires two evaluations of the ODE function {\ttfamily f} per step.
+\end{DoxyItemize}\hypertarget{symplectic__euler_8c_update_rule}{}\doxysubsection{\texorpdfstring{The Update Rule (Predictor-\/\+Corrector Form)}{The Update Rule (Predictor-\/\+Corrector Form)}}\label{symplectic__euler_8c_update_rule}
+
+\begin{DoxyEnumerate}
+\item {\bfseries{Predictor\+:}} Calculate a first guess for the next state using Forward Euler. {\ttfamily y\+\_\+pred = y\+\_\+i + h \texorpdfstring{$\ast$}{*} f(t\+\_\+i, y\+\_\+i)}
+\item {\bfseries{Corrector\+:}} Average the slope at the start ({\ttfamily f(t\+\_\+i, y\+\_\+i)}) and the predicted end ({\ttfamily f(t\+\_\+\{i+1\}, y\+\_\+pred)}) to take the final step. {\ttfamily y\+\_\+\{i+1\} = y\+\_\+i + (h/2) \texorpdfstring{$\ast$}{*} (f(t\+\_\+i, y\+\_\+i) + f(t\+\_\+\{i+1\}, y\+\_\+pred))}
+\end{DoxyEnumerate}
+
+\begin{DoxySeeAlso}{See also}
+\href{https://en.wikipedia.org/wiki/Heun\%27s_method}{\texttt{https\+://en.\+wikipedia.\+org/wiki/\+Heun\%27s\+\_\+method}} 
+\end{DoxySeeAlso}
+
+
+\label{doc-func-members}
+\Hypertarget{heun_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{heun_8c_aef1fd0f084baf35b44a8a036c86187ce}\index{heun.c@{heun.c}!ode\_solve\_heun@{ode\_solve\_heun}}
+\index{ode\_solve\_heun@{ode\_solve\_heun}!heun.c@{heun.c}}
+\doxysubsubsection{\texorpdfstring{ode\_solve\_heun()}{ode\_solve\_heun()}}
+{\footnotesize\ttfamily \label{heun_8c_aef1fd0f084baf35b44a8a036c86187ce} 
+\mbox{\hyperlink{structode__solution__t}{ode\+\_\+solution\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+solve\+\_\+heun (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{, }\item[{double}]{step\+\_\+size}{, }\item[{double}]{t\+\_\+final}{}\end{DoxyParamCaption})}
+
+
+
+Solves an ordinary differential equation using Heun\textquotesingle{}s method. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & The ODE problem to solve. \\
+\hline
+{\em step\+\_\+size} & The fixed step size to use for integration. \\
+\hline
+{\em t\+\_\+final} & The final time to integrate to. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the solution object, or NULL on failure. 
+\end{DoxyReturn}

@@ -1,0 +1,99 @@
+\doxysection{sho\+\_\+rk4.\+c}
+\hypertarget{sho_rk4_8c-example}{}\label{sho_rk4_8c-example}Solving the Simple Harmonic Oscillator with RK4.
+
+Solving the Simple Harmonic Oscillator with RK4.\+This file serves as a complete, compilable example of how to solve a classic physics problem using the Odeysseus library.\hypertarget{sho_rk4.c_autotoc_md0}{}\doxysubsubsubsection{\texorpdfstring{Problem Statement\+: The Simple Harmonic Oscillator (SHO)}{Problem Statement\+: The Simple Harmonic Oscillator (SHO)}}\label{sho_rk4.c_autotoc_md0}
+A mass $m$ is attached to a spring with spring constant $k$. According to Newton\textquotesingle{}s second law, the equation of motion is\+:
+
+\[ F = ma ⟹ -kx = m \frac{d^2x}{dt^2} \]
+
+Rearranging this gives the classic second-\/order ODE\+:
+
+\[ \frac{d^2x}{dt^2} = -\frac{k}{m} x \]
+
+For simplicity, we will let $\omega^2 = k/m = 1$. So\+:  $ x\textnormal{\textquotesingle}\textnormal{\textquotesingle}(t) = -x(t)
+$
+
+With initial conditions\+:
+\begin{DoxyItemize}
+\item $ x(0) = 1.0 $ (starts from a stretched position)
+\item $ x\textnormal{\textquotesingle}(0) = 0.0 $ (starts with zero initial velocity)
+\end{DoxyItemize}
+
+The analytical solution to this problem is $ x(t) = \cos(t) $.\hypertarget{sho_rk4.c_autotoc_md1}{}\doxysubsubsubsection{\texorpdfstring{Converting to a First-\/\+Order System for the Library}{Converting to a First-\/\+Order System for the Library}}\label{sho_rk4.c_autotoc_md1}
+Odeysseus, like most ODE libraries, is designed to solve systems of {\itshape first-\/order} differential equations. We must convert our second-\/order problem into a first-\/order system.
+
+Let\textquotesingle{}s define a state vector  $ \mathbf{y} = \begin{bmatrix} y_0 \\ y_1
+\end{bmatrix} $, where\+:
+\begin{DoxyItemize}
+\item $ y_0 = x $ (position)
+\item $ y_1 = x\textnormal{\textquotesingle} $ (velocity)
+\end{DoxyItemize}
+
+Now we need to find the derivatives of this state vector,  $ \mathbf{y}\textnormal{\textquotesingle}
+$\+:
+\begin{DoxyItemize}
+\item $ y_0\textnormal{\textquotesingle} = x\textnormal{\textquotesingle} = y_1 $
+\item $ y_1\textnormal{\textquotesingle} = x\textnormal{\textquotesingle}\textnormal{\textquotesingle} = -x = -y_0 $
+\end{DoxyItemize}
+
+This gives us our system of first-\/order ODEs in matrix form\+:
+
+\[ \mathbf{y}\textnormal{\textquotesingle}(t) = \frac{d}{dt}\begin{bmatrix} y_0 \\ y_1 \end{bmatrix} =
+\begin{bmatrix} y_1 \\ -y_0 \end{bmatrix} \]
+
+This is the function $ f(t, \mathbf{y}) $ that we will implement below.
+
+
+\begin{DoxyCodeInclude}{0}
+\DoxyCodeLine{\textcolor{comment}{//\ examples/sho\_rk4.c}}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <math.h>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{problem_8h}{odeysseus/problem.h}}>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{solvers_8h}{odeysseus/solvers.h}}>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{\textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{void}\ \mbox{\hyperlink{sho__rk4_8c_ad39a699ebe34a66197e217223db05672}{simple\_harmonic\_oscillator}}(\textcolor{keywordtype}{double}\ t,\ \textcolor{keywordtype}{int}\ dim,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ y[],}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ dydt[],\ \textcolor{keywordtype}{void}\ *params)\ \{}
+\DoxyCodeLine{\ \ (void)t;}
+\DoxyCodeLine{\ \ (void)dim;}
+\DoxyCodeLine{\ \ (void)params;}
+\DoxyCodeLine{\ \ dydt[0]\ =\ y[1];}
+\DoxyCodeLine{\ \ dydt[1]\ =\ -\/y[0];}
+\DoxyCodeLine{\}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\textcolor{keywordtype}{int}\ \mbox{\hyperlink{sho__rk4_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}}()\ \{}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{double}\ y0[]\ =\ \{1.0,\ 0.0\};}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{int}\ dim\ =\ 2;}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{double}\ t\_initial\ =\ 0.0;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{structode__problem__t}{ode\_problem\_t}}\ *problem\ =}
+\DoxyCodeLine{\ \ \ \ \ \ \mbox{\hyperlink{problem_8h_a68f07327c3ed09324523ca2d52782f41}{ode\_problem\_create}}(\mbox{\hyperlink{sho__rk4_8c_ad39a699ebe34a66197e217223db05672}{simple\_harmonic\_oscillator}},\ t\_initial,\ y0,\ dim,\ NULL);}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{if}\ (!problem)\ \{}
+\DoxyCodeLine{\ \ \ \ fprintf(stderr,\ \textcolor{stringliteral}{"{}Failed\ to\ create\ the\ ODE\ problem.\(\backslash\)n"{}});}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\ \ \}}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{double}\ step\_size\ =\ 0.1;}
+\DoxyCodeLine{\ \ \textcolor{keywordtype}{double}\ t\_final\ =\ 10.0;}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{structode__solution__t}{ode\_solution\_t}}\ *solution\ =\ \mbox{\hyperlink{solvers_8h_a310e137f23bb8ee389d56e85665bf90c}{ode\_solve\_rk4}}(problem,\ step\_size,\ t\_final);}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{if}\ (!solution)\ \{}
+\DoxyCodeLine{\ \ \ \ fprintf(stderr,\ \textcolor{stringliteral}{"{}Solver\ failed\ to\ return\ a\ solution.\(\backslash\)n"{}});}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{problem_8h_a7e5856588da52fe2388e5fe996e7ec04}{ode\_problem\_destroy}}(problem);}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{return}\ 1;}
+\DoxyCodeLine{\ \ \}}
+\DoxyCodeLine{\ \ printf(\textcolor{stringliteral}{"{}-\/-\/-\/\ Simple\ Harmonic\ Oscillator\ using\ RK4\ -\/-\/-\/\(\backslash\)n"{}});}
+\DoxyCodeLine{\ \ printf(\textcolor{stringliteral}{"{}\%-\/10s\ \%-\/20s\ \%-\/20s\(\backslash\)n"{}},\ \textcolor{stringliteral}{"{}Time\ (t)"{}},\ \textcolor{stringliteral}{"{}Computed\ x(t)"{}},\ \textcolor{stringliteral}{"{}Exact\ x(t)"{}});}
+\DoxyCodeLine{\ \ printf(\textcolor{stringliteral}{"{}-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/-\/\(\backslash\)n"{}});}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ solution-\/>\mbox{\hyperlink{structode__solution__t_ae430be4136744c6ee2ed76e09739201f}{num\_steps}};\ i++)\ \{}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{double}\ time\ =\ solution-\/>\mbox{\hyperlink{structode__solution__t_ad5e0c9ca5bfbcafbb1e9139e1658a1cf}{times}}[i];}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{double}\ computed\_x\ =\ solution-\/>\mbox{\hyperlink{structode__solution__t_ae1181388089456c66081ea5056e2b3f4}{states}}[i][0];}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordtype}{double}\ exact\_x\ =\ cos(time);}
+\DoxyCodeLine{\ \ \ \ printf(\textcolor{stringliteral}{"{}\%-\/10.4f\ \%-\/20.15f\ \%-\/20.15f\(\backslash\)n"{}},\ time,\ computed\_x,\ exact\_x);}
+\DoxyCodeLine{\ \ \}}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{solution_8h_a97495d608a9d33b8c664bb5a26ea339d}{ode\_solution\_destroy}}(solution);}
+\DoxyCodeLine{\ \ \mbox{\hyperlink{problem_8h_a7e5856588da52fe2388e5fe996e7ec04}{ode\_problem\_destroy}}(problem);}
+\DoxyCodeLine{\ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{\}}
+
+\end{DoxyCodeInclude}
+ 

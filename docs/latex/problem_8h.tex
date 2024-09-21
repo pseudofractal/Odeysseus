@@ -1,0 +1,126 @@
+\doxysection{include/odeysseus/problem.h File Reference}
+\hypertarget{problem_8h}{}\label{problem_8h}\index{include/odeysseus/problem.h@{include/odeysseus/problem.h}}
+
+
+Defines the structure and functions for an Initial Value Problem (IVP).  
+
+
+This graph shows which files directly or indirectly include this file\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{problem_8h__dep__incl}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}}
+\begin{DoxyCompactList}\small\item\em Represents an Initial Value Problem (IVP) for an ODE solver. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Typedefs}
+\begin{DoxyCompactItemize}
+\item 
+typedef void(\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{problem_8h_acb83f46fa20bb8e1123bd341d9090428}{ode\+\_\+function\+\_\+t}}) (double t, int dim, const double y\mbox{[}$\,$\mbox{]}, double dydt\mbox{[}$\,$\mbox{]}, void \texorpdfstring{$\ast$}{*}params)
+\begin{DoxyCompactList}\small\item\em Function pointer type for the ODE system\textquotesingle{}s derivative function. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{problem_8h_a68f07327c3ed09324523ca2d52782f41}{ode\+\_\+problem\+\_\+create}} (\mbox{\hyperlink{problem_8h_acb83f46fa20bb8e1123bd341d9090428}{ode\+\_\+function\+\_\+t}} func, double t\+\_\+initial, const double y\+\_\+initial\mbox{[}$\,$\mbox{]}, int dim, void \texorpdfstring{$\ast$}{*}params)
+\begin{DoxyCompactList}\small\item\em Creates and allocates a new ODE problem. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{problem_8h_a7e5856588da52fe2388e5fe996e7ec04}{ode\+\_\+problem\+\_\+destroy}} (\mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}problem)
+\begin{DoxyCompactList}\small\item\em Frees the memory associated with an ODE problem. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines the structure and functions for an Initial Value Problem (IVP). 
+
+\begin{DoxyAuthor}{Author}
+pseudofractal 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+2024-\/04-\/20 
+\end{DoxyDate}
+
+
+\label{doc-typedef-members}
+\Hypertarget{problem_8h_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{problem_8h_acb83f46fa20bb8e1123bd341d9090428}\index{problem.h@{problem.h}!ode\_function\_t@{ode\_function\_t}}
+\index{ode\_function\_t@{ode\_function\_t}!problem.h@{problem.h}}
+\doxysubsubsection{\texorpdfstring{ode\_function\_t}{ode\_function\_t}}
+{\footnotesize\ttfamily \label{problem_8h_acb83f46fa20bb8e1123bd341d9090428} 
+typedef void(\texorpdfstring{$\ast$}{*} ode\+\_\+function\+\_\+t) (double t, int dim, const double y\mbox{[}$\,$\mbox{]}, double dydt\mbox{[}$\,$\mbox{]}, void \texorpdfstring{$\ast$}{*}params)}
+
+
+
+Function pointer type for the ODE system\textquotesingle{}s derivative function. 
+
+This function computes the derivative of the state vector {\ttfamily y} at a given time {\ttfamily t}. It corresponds to the function f in the ODE y\textquotesingle{}(t) = f(t, y).
+
+
+\begin{DoxyParams}{Parameters}
+{\em t} & The current time. \\
+\hline
+{\em dim} & The dimension of the state vector. \\
+\hline
+{\em y} & An array of size {\ttfamily dim} representing the current state vector. \\
+\hline
+{\em dydt} & An array of size {\ttfamily dim} where the computed derivatives should be stored. \\
+\hline
+{\em params} & A user-\/provided pointer to any additional parameters needed by the function. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{problem_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{problem_8h_a68f07327c3ed09324523ca2d52782f41}\index{problem.h@{problem.h}!ode\_problem\_create@{ode\_problem\_create}}
+\index{ode\_problem\_create@{ode\_problem\_create}!problem.h@{problem.h}}
+\doxysubsubsection{\texorpdfstring{ode\_problem\_create()}{ode\_problem\_create()}}
+{\footnotesize\ttfamily \label{problem_8h_a68f07327c3ed09324523ca2d52782f41} 
+\mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*} ode\+\_\+problem\+\_\+create (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{problem_8h_acb83f46fa20bb8e1123bd341d9090428}{ode\+\_\+function\+\_\+t}}}]{func}{, }\item[{double}]{t\+\_\+initial}{, }\item[{const double}]{y\+\_\+initial}{\mbox{[}$\,$\mbox{]}, }\item[{int}]{dim}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{params}{}\end{DoxyParamCaption})}
+
+
+
+Creates and allocates a new ODE problem. 
+
+This function allocates memory for a new {\ttfamily \doxylink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} and its internal copy of the initial state vector. The caller retains ownership of the original {\ttfamily y\+\_\+initial} array.
+
+
+\begin{DoxyParams}{Parameters}
+{\em func} & The derivative function for the ODE system. Must not be NULL. \\
+\hline
+{\em t\+\_\+initial} & The starting time for the integration. \\
+\hline
+{\em y\+\_\+initial} & An array of size {\ttfamily dim} for the initial state. Must not be NULL. \\
+\hline
+{\em dim} & The dimension of the state vector. Must be greater than 0. \\
+\hline
+{\em params} & A pointer to user-\/defined parameters, can be NULL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the newly created {\ttfamily \doxylink{structode__problem__t}{ode\+\_\+problem\+\_\+t}}, or NULL on failure.
+\end{DoxyReturn}
+Creates and allocates a new ODE problem. \begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{sho_rk4_8c-example}{sho\+\_\+rk4.\+c}}.\end{Desc}
+\Hypertarget{problem_8h_a7e5856588da52fe2388e5fe996e7ec04}\index{problem.h@{problem.h}!ode\_problem\_destroy@{ode\_problem\_destroy}}
+\index{ode\_problem\_destroy@{ode\_problem\_destroy}!problem.h@{problem.h}}
+\doxysubsubsection{\texorpdfstring{ode\_problem\_destroy()}{ode\_problem\_destroy()}}
+{\footnotesize\ttfamily \label{problem_8h_a7e5856588da52fe2388e5fe996e7ec04} 
+void ode\+\_\+problem\+\_\+destroy (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{problem}{}\end{DoxyParamCaption})}
+
+
+
+Frees the memory associated with an ODE problem. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em problem} & A pointer to the {\ttfamily \doxylink{structode__problem__t}{ode\+\_\+problem\+\_\+t}} to be destroyed. If NULL, the function does nothing.\\
+\hline
+\end{DoxyParams}
+Frees the memory associated with an ODE problem. \begin{Desc}
+\item[Examples]\par
+\mbox{\hyperlink{sho_rk4_8c-example}{sho\+\_\+rk4.\+c}}.\end{Desc}

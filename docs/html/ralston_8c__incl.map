@@ -1,0 +1,17 @@
+<map id="src/solvers/ralston.c" name="src/solvers/ralston.c">
+<area shape="rect" id="Node000001" title="Implementation of Ralston&#39;s method for ODE integration." alt="" coords="286,5,437,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="125,81,192,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="326,36,208,79,206,74,324,31"/>
+<area shape="rect" id="Node000003" href="$solvers_8h.html" title="Public API for all available ODE solvers." alt="" coords="217,81,370,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="351,35,318,71,314,68,347,32"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="395,81,464,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="376,32,409,68,405,71,372,35"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="488,81,558,109"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="391,31,482,72,480,77,389,36"/>
+<area shape="rect" id="Node000004" href="$hamiltonian_8h.html" title="Defines structures and functions for Hamiltonian systems." alt="" coords="5,157,190,184"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="259,112,147,153,145,148,258,107"/>
+<area shape="rect" id="Node000005" href="$problem_8h.html" title="Defines the structure and functions for an Initial Value Problem (IVP)." alt="" coords="213,157,374,184"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="296,109,296,141,291,141,291,109"/>
+<area shape="rect" id="Node000006" href="$solution_8h.html" title="Defines the structure and functions for handling solver results." alt="" coords="398,157,557,184"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="327,107,432,148,430,153,325,112"/>
+</map>
